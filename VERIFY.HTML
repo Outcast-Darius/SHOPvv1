@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>verification code</title>
+    <style>
+        body{
+            height: 100vh;
+            flex-direction: column;
+            margin: 0;
+            display: flex;
+            background-color: #161616;
+        }
+        header{
+            background-color: azure;
+            box-shadow: 0 5px 10px;
+            border-radius: 5px;
+            padding-top: 5px;
+            border: 0;
+            height: 100px;
+            padding-bottom: 27px;
+        }
+        form{
+            display: flex;
+            margin-top: 20px;
+            width: 600px;
+            justify-content: center;
+            box-shadow: 0 0 20px rgb(179, 178, 178);
+            border-radius: 10px;
+            padding: 10px 20px;
+            flex-direction: column;
+            height: 450px;
+            margin-left: 30%;
+        }
+        form:hover{
+            box-shadow: 0 0 25px blue;
+            transition: .3s ease-in-out;
+            width: 605px;
+            height: 460px;
+        }
+        fieldset{
+            border-radius: 5px;
+            border-width: 2px solid;
+            border-color: black;
+            border: 0;
+            margin-bottom: 30px;
+            padding-right: 10px;
+            height: 90px;
+            padding-left: 40px;
+            box-shadow: 0 2px 3px rgb(160, 160, 160);
+        }
+        #dark{
+            margin-left: 90%;
+            position: fixed;
+            margin-bottom: 10px;
+        }
+        #dark{
+            height: 25px;
+            border-radius: 10px;
+            font-weight: bold;
+            border: 0;
+            margin-bottom: 10px;
+        }
+        #dark:hover{
+            box-shadow: 0 3px 5px;
+            padding: 5px 10px;
+        }
+        a{
+            text-decoration: none;
+            color: black;
+            font-weight: bold;
+        }
+        input{
+            width: 40px;
+            height: 50px;
+            border-radius: 5px;
+            margin: 5px 15px;
+            font-size: 1.3em;
+            font-weight: bold;
+            text-align: center;
+            font-family: 'Times New Roman', Times, serif;
+        }
+        h2{
+            color: orangered;
+            font-size: 2em;
+            margin-top: 0;
+            margin-left: 40%;
+        }
+        #verify{
+            height: 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.0em;
+            border: 0;
+            margin-top: 20px;
+            margin-left: 15px;
+            background: green;
+            width: 50px;
+        }
+        #verify:hover{
+            background: rgb(3, 194, 3);
+            transition: .3s;
+            box-shadow: 0 5px 10px;
+            color: white;
+        }
+        #cancel{
+            border-radius: 8px;
+            background-color: rgb(145, 143, 143);
+            margin-top: 15px;
+            margin-bottom: 30px;
+            height: 25px;
+            width: 60px;
+            margin-left: 15px;
+        }
+        #cancel:hover{
+            background-color: rgb(129, 32, 32);
+            border: 0;
+            padding: 5px 10px;
+            box-shadow: 0 5px 5px;
+        }
+        h1{
+            color: orangered;
+            margin-left: 30%;
+            margin-top: 0;
+            padding-top: 0;
+        }
+        #text{
+            color: rgb(19, 1, 1);
+            font-size: 1.3em;
+            margin-left: 10%;
+            text-shadow: 0 0 5px white;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <H2>OPG SUPERMARKET</H2>
+        <nav> 
+    </nav>
+    
+        <!--<button class="mode" id="white" onclick="white()">Light</button>-->
+        <button class="dark" id="dark" onclick="dark()">🔆 Light</button>
+    
+    </header>
+<form name="verification form" action="">
+    <H1>VERIFICATION</H1>
+    <hr color="black" width="100%">
+    <p>
+    <P id="text">Enter the 6 digit code sent to you.</P>
+    <fieldset>
+        <input type="text" minlength="1" maxlength="1" inputmode="numeric" id="code" pattern="\d"/>
+        <input type="text" minlength="1" maxlength="1" inputmode="numeric" id="code1" pattern="\d" />
+        <input type="text" minlength="1" maxlength="1" inputmode="numeric" id="code2" pattern="\d" />
+        <input type="text" minlength="1" maxlength="1" inputmode="numeric" id="code3" pattern="\d" />
+        <input type="text" minlength="1" maxlength="1" inputmode="numeric" id="code4" pattern="\d" />
+        <input type="text" minlength="1" maxlength="1" inputmode="numeric" id="code5" pattern="\d" />
+    </fieldset>
+    <button id="verify">Next</button>
+    <button id="cancel"><a href="PROFILE.HTML">Cancel</a></button>
+</form>
+<script>
+
+    const next=document.getElementById("verify");
+    
+    next.addEventListener("click",(e)=>{
+        e.preventDefault();
+        const code=document.getElementById("code").value.trim();
+        // const code=document.getElementById("code").value.trim();
+        const code1=document.getElementById("code1").value.trim();
+        const code2=document.getElementById("code2").value.trim();
+        const code3=document.getElementById("code3").value.trim();
+        const code4=document.getElementById("code4").value.trim();
+        const code5=document.getElementById("code5").value.trim();
+        if(code && code1 && code2 && code3 && code4 && code5 ){
+            alert("Verifying...\n Please wait.");
+            localStorage.removeItem("password");
+            setTimeout(function(){
+                alert('Verification done succesfuly.\n Create your new password in the next window.');
+                window.location.href="RESET.HTML";  
+            },2000);
+            
+            // this program codes were written by Outcast DHO '''''' Outcast @2025
+        }
+        else{
+            alert("Please fill in all the 6 digits.");
+        }
+    });
+   // this program codes were written by Outcast DHO '''''' Outcast @2025
+    
+        const dark=document.getElementById("dark");
+        let title=document.getElementById("dark");
+        dark.addEventListener("click",function(){
+            let background=document.body.style.background;
+            if(background==="white"){
+                document.body.style.background="#161616";
+                title.innerText="🌓 Dark";
+                title.style.background="grey";
+            }
+            else{
+                document.body.style.background="white";
+                title.innerText="🔆 Light";
+                title.style.background="white";
+            }
+        });
+    
+    function modes(){
+        document.body.style.background="white";
+    }
+// this program codes were written by Outcast DHO '''''' Outcast @2025
+    window.onload=modes();
+
+    const inputs = document.querySelectorAll('input');
+
+    inputs.forEach((input, index) => {
+      input.addEventListener('input', () => {
+        if (input.value.length === 1 && index < inputs.length - 1) {
+          inputs[index + 1].focus();
+        }
+      });
+  
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && input.value === '' && index > 0) {
+          inputs[index - 1].focus();
+        }
+      });
+    });
+  // this program codes were written by Outcast DHO '''''' Outcast @2025
+  
+</script>
+</body>
+</html>

@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>user account </title>
+    <style>
+
+
+        body{
+            display: flex;
+            flex-direction: column;
+            margin: 0;
+            justify-content: center;
+            align-items: center;
+        }
+        form{
+          box-shadow: 0 0 25px rgb(180, 180, 180);  
+          border-radius: 10px;
+             padding: 2%;
+             align-items: center;
+             text-align: center;
+            width: 30%; 
+            height: auto;
+            color: lightslategray;
+            margin-top: 5%;
+            backdrop-filter: blur(25px);
+        }
+
+        form:hover{
+            box-shadow: 0 0 25px blue;
+            transition: .5s ease-in-out;
+        }
+        .profile img{
+            width:100px;
+            height:100px;
+            border-radius: 50%;
+            box-shadow: 1px 2px 10px rgb(47, 0, 255);
+        }
+        #dark{
+            margin-left: 85%;
+            margin-top: 0;
+        }
+        #dark{
+            border-radius: 10px;
+            height: 25px;
+            border: 0;
+            box-shadow: 0 2px 5px;
+        }
+        #dark:hover{
+            padding: 5px;
+        }
+        header{
+            background: aliceblue;
+            width: 30%;
+            box-shadow: 0 2px 3px;
+            border-bottom-left-radius: 5px;
+            border-bottom-right-radius: 5px;
+            height: 3%;
+            padding: 5px;
+        }
+        a{
+            color: blue;
+            font-size: large;
+            text-decoration: none;
+
+        }
+        button a{
+            color: black;
+            text-decoration: none;
+        }
+        button{
+            border-radius: 10px;
+            border: 0;
+            padding: 5px;
+            box-shadow: 0 2px 5px;
+        }
+        button:hover{
+            padding: 6px;
+            transition: .3s ease-in-out;
+            box-shadow: 0 2px 5px blue;
+        }
+        #logIn{
+            width: 100%;
+            align-self: center;
+            text-align: center;
+            background: #eeebd9;
+        }
+        #logIn:hover{
+            background: #3498db;
+            transition: .3s ease-in-out;
+
+        }
+        #logOut:hover{
+            background: #d7301f;
+            transition: .3s ease-in-out;
+            box-shadow: 1px 2px 5px #ff0000;
+        }
+
+        #AccountTotal{
+            color: #02f802;
+            font-weight: bold;
+            font-size: large;
+        }
+        #sum{
+            color: lightslategray;
+            font-weight: bold;
+        }
+        #name{
+            color: orangered;
+            font-weight: bold;
+            font-size: 1.5em;
+            text-shadow: 2.5px 1.2px 1px black;
+            text-decoration:underline 2px solid rgb(0, 255, 0);
+            word-spacing: 5%;
+            margin-top: 0;
+            font-family: 'Times New Roman', Times, serif;
+        }
+        #greet{
+            margin: 0;
+            font-weight: bold;
+            font-size: 1.6em;
+            color: rgb(32, 32, 32);
+            text-shadow: 1px 1px 8px white;
+        }
+        nav{
+            background-color: white;
+            align-items: center;
+            text-align: center;
+            width: 60%;
+            margin-left: 15%;
+            box-shadow: 0 2px 10px;
+            padding: 5px;
+            height: auto;
+            border-radius: 10px;
+        }
+        nav a{
+            margin-left: 15%;
+            text-decoration: none;
+            font-weight: bold;
+            color: black;
+        }
+        nav a:hover{
+            font-size: large;
+            border-block-end: 2px solid black;
+            transition: .3s ease-in-out;
+        }
+        #num{
+            color: rgb(5, 250, 5);
+            font-family: 'Times New Roman', Times, serif;
+            font-weight: normal;
+        }
+        h1{
+            text-shadow:  2px 1px 1px orangered,3px 2.2px 1.2px white;
+        }
+        #point{
+            color: #02f802;
+            font-size: larger;
+            font-weight: bold;
+        }
+        #points{
+            color: black;
+            font-size: larger;
+            text-shadow: 1 1 2 white;
+            font-weight: bold;
+            margin-bottom: 0;
+
+        }
+        #ksh{
+            color: rgb(252, 210, 3);
+            font-weight: 700;
+            text-shadow: 1px 1px 1px orange;
+            margin-bottom: auto;
+        }
+        #kshh{
+            color: #02f802;
+        }
+        #depo{
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 1px 2px;
+            background: #f4f1f8;
+            padding-bottom: 4px;
+            padding-top: 4px;
+            width: 100%;
+            margin-top: 5px;
+        }
+        #depo:hover{
+            background: #fbf5df;
+            transition: .5s ease-in-out;
+            margin: 6px 1px;
+            box-shadow: 1px 2px 8px aliceblue;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html">🏦Home</a>
+            <a href="CART.HTML">🛒Cart</a>
+        </nav>
+        <button id="dark">🔆Light</button>
+    </header>
+    <form name="account" id="account" action="">
+        <h1>OPG USER ACCOUNT  </h1>
+        <hr width="100%" height="5" color="black">
+        <p id="greet">Hello👋</p>
+        <P id="name">_</P>
+        <div class="profile">
+            <a href="UPDATE.HTML"><img src="Image5.jpg" alt="" title="Add / remove profile Photo"></a>
+        </div>
+        <P id="email">_</P>
+    <p id="sum"><span id="AcTotal">ACCOUNT BALANCE:</span><span id="num"> Ksh.</span><span id="AccountTotal">00</span></p>        
+    <p>
+        <P id="points">Total Points: <span id="point">0</span></P>
+        worth <span id="kshh">Ksh</span> <span id="ksh">0</span><br>
+        <button id="with" title="Convert points to usable funds">widthraw Points</button><br>
+            <button id="depo"><a href="DEPOSIT.HTML" title="Top up your OPG account" >🗳️ Deposit</a></button>
+        </p>
+        
+
+        <button id="logOut" title="Log out of OPG account">Log Out</button>
+        <button id="logIn" title="sign in back to OPG account "><a href="PROFILE.HTML">Log In</a></button>
+    </form>
+
+    <script>
+        const AccountTotalElement = document.getElementById('AccountTotal');
+        let Balance=0;
+       
+       
+      let amount=localStorage.getItem("amount");
+      let balance=localStorage.getItem("balance");
+         Balance=Number(balance)+Number(amount);
+        AccountTotalElement.textContent = Number(Balance);
+      //let AcTotal = JSON.parse(localStorage.getItem("balance")) || [];
+      //AcTotal.push({Balance});      
+      localStorage.setItem("balance", JSON.stringify(Number(Balance)));
+
+      let names=JSON.parse(localStorage.getItem("logging"));
+
+      let emails=JSON.parse(localStorage.getItem("email"));
+      const email=document.getElementById("email").innerText=emails;
+
+
+const name=document.getElementById("name").innerText=names;
+const back=document.getElementById('dark');
+            let title=document.getElementById("dark");
+            back.addEventListener("click",()=>{
+                background=document.body.style.background;
+                let point=document.getElementById("points");
+
+                if(background==='white'){
+                    document.body.style.background="#161616";
+                    title.innerText="🌓 Dark";
+                    title.style.background="grey";
+                    point.style.color="white";
+
+                }
+                else{
+                   document.body.style.background=" white";
+                   title.innerText="🔆 Light";
+                   title.style.background="white";
+                   point.style.color="black";                 
+                }
+            });
+           function bag(){
+            document.body.style.background="white";
+            
+        }
+        window.onload=bag(); 
+const totalPoints=JSON.parse(localStorage.getItem("total_points"));
+        document.getElementById("logOut").addEventListener("click",()=>{ const depo=document.querySelector("#depo");
+            //window.location.href="index.html";
+           depo.style.display="none";
+            function remove(){
+            localStorage.removeItem("logging");
+            localStorage.removeItem("name");
+           localStorage.removeItem("balance");
+           //localStorage.removeItem("password");
+           localStorage.removeItem("pic");
+           //localStorage.removeItem("namess");
+           localStorage.removeItem("amount");
+           localStorage.removeItem("totalPoints");
+            }
+            remove();
+            alert("You have succesfully logged out of OPG user account.");
+            // this program codes were written by Outcast DHO '''''' Outcast @2025
+        });
+        document.addEventListener('DOMContentLoaded', () => {
+            const p=localStorage.getItem("total_points");
+            const show=document.getElementById("with");
+            if(p==="0" || p===""){
+                show.style.display="none";
+            }else{
+                show.style.display="block";
+            }
+
+
+            const logIn=document.getElementById("logIn");
+            const logOut=document.getElementById("logOut");
+            //const password=localStorage.getItem("password");
+            let sign=JSON.parse(localStorage.getItem("logging"));
+            if(sign){
+                logOut.style.display="block";
+                logIn.style.display="none";
+            }
+            else{
+              logOut.style.display="none";
+                logIn.style.display="block";  
+            }
+            localStorage.removeItem("amount");
+        }// this program codes were written by Outcast DHO '''''' Outcast @2025
+        );
+const pointer=localStorage.getItem("cartTotal");
+ let points=pointer;
+        let p=100;
+
+let cash=localStorage.getItem("cartTotal");
+
+const TP=Number(cash/p);
+localStorage.setItem("total_points",JSON.stringify(TP));
+let ps=JSON.parse(localStorage.getItem("total_points"));
+const point=document.getElementById("point").textContent=ps;
+
+const sh=point*25;
+localStorage.setItem("shh",JSON.stringify(sh));
+let ksh=JSON.parse(localStorage.getItem("shh"));
+const kshh=document.getElementById("ksh").textContent=ksh;
+
+const withdraw=document.getElementById("with").addEventListener("click",(e)=>{
+    let wp=JSON.parse(localStorage.getItem("shh"));
+    const tp=localStorage.getItem("total_points");
+
+    let balances=JSON.parse(localStorage.getItem("balance"));
+const balance=Number(wp+balances);
+localStorage.setItem("balance",JSON.stringify(Number(balance)));
+
+let add= confirm("Confirm conversion of  "+tp+" points worth ksh "+ wp );
+ 
+if(add){
+    const show=document.getElementById("with");
+    show.style.display="none";
+}else{
+    const show=document.getElementById("with");
+    show.style.display="block";
+}
+
+});
+
+    </script>
+</body>
+</html>

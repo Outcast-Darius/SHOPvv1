@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cart</title>
+    <meta http-equiv="refresh" content="10000">
+    <style>
+        body{
+            background: #161616;
+            justify-content: center;
+            flex-direction: column;
+            display: flex;
+            min-height: 100vh;
+        }
+        .container{
+            background: transparent;
+            margin: 30px 10px;
+            width: 98%;
+            padding: 20px 10px;
+            align-items: center;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 1px 20px;
+            min-height: 70vh;
+            border-radius: 5px;
+            border: 0;
+        }
+        form{
+            width: 400px;
+            box-sizing: border-box;
+            box-shadow: 0 0 10px rgb(189, 189, 189);
+            justify-content: center;
+            align-items: center;
+            padding: 10px 20px;
+            justify-content: center;
+            border-radius: 10px;
+            border: 0;
+            height: auto;
+            display: flex;
+            flex-direction: column;
+        }
+        form:hover{
+            box-shadow: 0 0 20px blue;
+            transition: .3s ease-in-out;
+            
+        }
+        table{
+            padding: 10px 15px;
+            border-radius: 10px;
+            box-shadow: 0 0 30px gray;
+            width: auto;
+            margin: 20px 10px;
+            margin-left: 10%;
+        }
+        h2{
+            margin-left: 10%;
+            font-size: 1em;
+            color: color-mix(in srgb, rgb(151, 100, 5) 40%, rgb(196, 6, 6) 40%);
+            text-decoration: underline;
+            font-weight: 700;
+        }
+        h1{
+            margin-left: 45%;
+            font-size: 1em;
+            color: color-mix(in srgb, rgb(241, 162, 14) 40%, rgb(241, 17, 17) 40%);
+            text-decoration: underline;
+            font-weight: bold;
+        }
+        th{
+            border-style: solid;
+            border-color: black;
+            border-radius: 3px;
+            border-width: 1.5px;
+            box-shadow: 0 0 20px;
+            text-shadow: 0 0 10px whitesmoke;
+            backdrop-filter: blur(30px);
+            font-family: 'Times New Roman', Times, serif;
+        }
+        td{
+            border-style: solid;
+            border-color: black;
+            border-radius: 3px;
+            background-color: white;
+            border-width: 1.2px;
+            color: black;
+            padding: 5px 20px;
+            font-family: 'Times New Roman', Times, serif;
+        }
+        #num{
+            padding: 5px 10px;
+            font-weight: bold;
+            color: rgb(5, 248, 5);
+        }
+        nav{
+            width: 65%;
+            padding: 2px 20px;
+            background: white;
+            border-radius: 10px;
+            align-items: center;
+            align-content: center;
+            width: auto;
+            height: 30px;
+            margin-left:35%; 
+            margin-right: 30%;
+            box-shadow: 0 5px 15px black;
+            margin-bottom: -40px;
+        }
+        nav a{
+            padding-right: 0px;
+            width: auto;
+            margin-left:10%;
+            text-decoration: none;
+            align-self: center;
+            color: black;
+            font-weight: 700;
+        }
+        nav a:hover{
+            border-block-end: 3px solid black;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: .5s ease-in-out;
+        }
+        button{
+            height: 30px;
+            border-radius: 6px;
+            font-weight: bold;
+            margin-left: 15px;
+            margin-top: 20px;
+            background-color: rgb(70, 69, 69);
+            
+        }
+        button:hover{
+            background: rgb(199, 199, 199);
+            padding: 5px 10px;
+            transition: .2s;
+            border: 1px solid black;
+        }
+        .bton{
+            background: rgb(2, 88, 248);
+            padding: 2px 5px;
+            width: auto;
+            height: 30px;
+        }
+        .bton:hover{
+            background-color: lightseagreen;
+            padding: 5px 12px;
+            box-shadow: 0 0 10px;
+        }
+        .bton a{
+            text-decoration: none;
+            color: white;
+        }
+        .slider{
+            margin-left: 20%;
+            width: 800px;
+            height: 400px;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5) ;
+            padding-bottom: 50px;
+        }
+        .slides{
+            display: flex;
+            width: 3200px;
+            animation: slide 20s infinite;
+            animation-play-state:inherit;
+            animation-direction: alternate-reverse;
+            transform-style: preserve-3d;
+            animation-delay: 2ms;
+        }
+        .slide{
+            width: 800px;
+            height: 450px;
+            object-fit: cover;
+            margin-left: 25px;
+        }
+        @keyframes slide{
+            0%{transform:translateX(0);}
+            25%{transform: translateX(-500px);}
+            50%{transform: translateX(-1000px);}
+            75%{transform: translateX(-1500px);}
+            100%{transform: translateX(0);}
+        }
+        
+        #control{
+            width: auto;
+            border: 0;
+            margin-left: 10%;
+        }
+        #clear{
+            width: auto;
+            border: 0;
+            margin-left: 10%;
+        }
+        #dark{
+            margin-left: 90%;
+            margin-top: 0;
+        }
+        #dark{
+            border-radius: 10px;
+            height: 25px;
+            border: 0;
+            box-shadow: 0 2px 5px;
+        }
+        .mode:nth-child(2):hover{
+            background-color: rgb(27, 27, 27);
+            color: white;
+            padding: 2px 8px;
+            box-shadow: 0 0 10px;
+            border: 0;
+        }
+        .mode:nth-child(1):hover{
+            padding: 4px 8px;
+            box-shadow: 0 0 15px white;
+        }
+        .mode:nth-child(1){
+            background-color: aliceblue;
+        }
+        header{
+            background: rgb(239, 248, 248);
+            height: auto;
+            box-shadow: 0 5px 10px;
+            padding-bottom: 15px;
+            margin-bottom: 0;
+            position: static;
+        }
+        h3{
+            margin-left: 40%;
+            color: orangered;
+            text-shadow: 0 2px 10px black;
+            margin-top: 0;
+            font-size: 2.0em;
+            margin-bottom: 0;
+        }
+        #cartTotal{
+            color: rgb(1, 253, 1);
+            font-size: large;
+            font-weight: bold;
+        }
+        #total{
+            color:green ;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        #sum{
+            text-shadow: 0 0px 30px white;
+        }
+        .logging{
+            margin-top: 0;
+             margin-left: 85%;
+             width: 40px;
+             height: 40px;
+             overflow: hidden;
+             border-radius: 50%;
+             box-shadow: 0 0 10px #02f002;
+             margin-bottom: 0;
+             display: block;
+    }
+    .logging img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+     #log{
+            margin-left: 85%;
+            height: 30px;
+            border-radius: 10px;
+            background-color: rgb(194, 191, 191);
+            padding: auto;
+            border: 0;
+            margin-top: 0;
+            width: 75px;
+            display: block;
+        }
+        #log:hover{
+            background-color: rgb(4, 243, 75);
+            padding: 5px ;
+            box-shadow: 0 5px 10px;
+            border: 0;
+            transition: .3s ease-in-out;
+        }
+        #log a{
+            color: black;
+            text-decoration: none;
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <h3>OPG SUPERMARKET</h3>
+        <nav>
+        <a href="index.html">🏠Home</a>
+        <a href="PRODUCT.HTML">🧩Products</a>
+        <a href="ORDERS.HTML">🗳️My Orders</a>
+        
+    </nav>
+    <div class="logging" id="logging">
+  <a href="ACCOUNT.HTML"><img src="Image5.jpg" alt="profile picture" title="OPG USER ACCOUNT"></a>
+</div>
+<button id="log"><a href="PROFILE.HTML">Sign In</a></button>
+    <p id="mode">
+        <!--<BUTTON class="mode" id="flip" onclick="bg()">Light</BUTTON>-->
+        <BUTTON class="mode" id="dark" onclick="bgy()">🔆 Light</BUTTON>
+        </p>
+    </header>
+   
+    <section  class="container">
+        <form action="">
+        <h2>Your Cart</h2>
+        <table >
+            <thead>
+                <tr><th>Product</th><th>Price<br><small>(Ksh)</small></th></tr>
+            </thead>
+            <tbody id="cart-items">
+                <!--This part will be filled with cart items -->
+            </tbody>
+        </table>
+        <p id="sum"><span id="total">Total:</span><span id="num"> Ksh.</span><span id="cartTotal">0</span></p>
+        <button id="clear" onclick="ClearCart()">Clear Cart</button>
+        <button id="control" class="bton"><a href="CHECK.HTML">PLACE ORDER</a></button>
+    </form>
+    </section>
+
+    <H1>MORE IN STORE</H1>
+    <div class="slider">
+        <div class="slides">
+            <img src="Image1.jpg" class="slide"/>
+            <img src="Image2.jpg" class="slide"/>
+            <img src="Image3.jpg" class="slide"/>
+            <img src="Image4.jpg" class="slide"/>
+        </div>
+    </div>
+    
+    <script>
+        const cartTotalElement = document.getElementById('cartTotal');
+        function displayCart() {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            let cartItems = document.getElementById("cart-items");
+            let total = 0;
+                      
+            cartItems.innerHTML = ""; // Clear existing items
+          
+            cart.forEach(item => {
+                let row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${item.name}</td>
+          <td>${item.price}</td>
+        `;
+        cartItems.appendChild(row);
+        total += item.price;
+       
+      });
+      cartTotalElement.textContent = total;
+     
+        
+      let cartTotal = JSON.parse(localStorage.getItem("cart")) || [];
+      cartTotal.push({total });
+      let totall=cartTotalElement;
+      localStorage.setItem("cartTotal", JSON.stringify(Number(total)));
+
+    }
+    
+    localStorage.setItem("cartTotal",total);
+    
+    const order=document.getElementById("control");
+    order.addEventListener("click",(e)=>{
+        e.preventDefault();
+        
+        let sign=localStorage.getItem('password');
+        if(sign){     
+            window.location.href="CHECK.HTML";    
+            
+        }else{ 
+          alert("You can not place order because you have not signed in.\n Please Sign In first.");
+            //window.location.href=`PROFILE.HTML`;  
+        }
+        
+    });
+    
+    const clear=document.getElementById("clear");
+    clear.addEventListener("click",()=>{
+        localStorage.removeItem("cart");
+      displayCart();
+      alert("Cart succesfully cleared! \n Your cart is now empty.");
+      window.location.href="PRODUCT.HTML";
+    });
+    displayCart();
+    
+// this program codes were written by Outcast DHO '''''' Outcast @2025
+        function bgy(){
+            const back=document.getElementById('dark');
+            let title=document.getElementById("dark");
+            back.addEventListener("click",()=>{
+                background=document.body.style.background;
+
+                if(background==='white'){
+                    document.body.style.background="#161616";
+                    title.innerText="🌓 Dark";
+                    title.style.background="grey";
+                }
+                else{
+                   document.body.style.background=" white";
+                   title.innerText="🔆 Light";
+                   title.style.background="white";
+                                    
+                }
+            });
+        }
+        function bag(){
+            document.body.style.background="white";
+        }
+        window.onload=bag();
+                
+        
+    document.addEventListener('DOMContentLoaded', () => {
+    const logg=document.getElementById("logging");
+    let sign=JSON.parse(localStorage.getItem("logging"));
+    let but=document.getElementById('log');
+      if(sign){
+        logg.style.display="block";
+        but.style.display="none";
+      }
+      else{
+        logg.style.display="none";
+        but.style.display="block";
+      }
+// this program codes were written by Outcast DHO '''''' Outcast @2025
+    });
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>about OPG SUPERMARKET</title>
+    <style>
+
+         body{
+            background: #161616;            
+            flex-direction: column;
+            display: flex;
+            min-height: 100vh;
+        }
+        nav{
+            width: 65%;
+            padding: 2px 20px;
+            background: white;
+            border-radius: 10px;
+            align-items: center;
+            align-content: center;
+            width: auto;
+            height: 30px;
+            margin-left:35%; 
+            margin-right: 30%;
+            box-shadow: 0 5px 15px black;
+            margin-bottom: -40px;
+        }
+        nav a{
+            padding-right: 0px;
+            width: auto;
+            margin-left:15%;
+            text-decoration: none;
+            align-self: center;
+            color: black;
+            font-weight: 700;
+        }
+        nav a:hover{
+            border-block-end: 3px solid black;
+            font-size: 1.3em;
+            font-weight: bold;
+            transition: .5s ease-in-out;
+        }
+         #dark{
+            margin-left: 90%;
+            margin-top: 0;
+        }
+        #dark{
+            border-radius: 10px;
+            height: 25px;
+            border: 0;
+            box-shadow: 0 2px 5px;
+        }
+        .mode:nth-child(2):hover{
+            background-color: rgb(27, 27, 27);
+            color: white;
+            padding: 2px 8px;
+            box-shadow: 0 0 10px;
+            border: 0;
+        }
+        .mode:nth-child(1):hover{
+            padding: 4px 8px;
+            box-shadow: 0 0 15px white;
+        }
+        .mode:nth-child(1){
+            background-color: aliceblue;
+        }
+        header{
+            background: rgb(239, 248, 248);
+            height: auto;
+            box-shadow: 0 5px 10px;
+            padding-bottom: 15px;
+            margin-bottom: 0;
+            padding-top: 10px;
+        }
+        .logging{
+            margin-top: 0;
+             margin-left: 85%;
+             width: 40px;
+             height: 40px;
+             overflow: hidden;
+             border-radius: 50%;
+             box-shadow: 0 0 10px #02f002;
+             margin-bottom: 0;
+             display: block;
+    }
+    .logging img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+     #log{
+            margin-left: 85%;
+            height: 30px;
+            border-radius: 10px;
+            background-color: rgb(194, 191, 191);
+            padding: auto;
+            border: 0;
+            margin-top: 0;
+            width: 75px;
+            display: block;
+        }
+        #log:hover{
+            background-color: rgb(4, 243, 75);
+            padding: 5px ;
+            box-shadow: 0 5px 10px;
+            border: 0;
+            transition: .3s ease-in-out;
+        }
+        #log a{
+            color: black;
+            text-decoration: none;
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="Product.HTML">Products</a>
+            <a href="CART.HTML">Cart</a>
+        </nav>
+         <div class="logging" id="logging">
+  <a href="ACCOUNT.HTML"><img src="Image5.jpg" alt="profile picture" title="OPG USER ACCOUNT"></a>
+</div>
+<button id="log"><a href="PROFILE.HTML">Sign In</a></button>
+    <p id="mode">
+        <BUTTON class="mode" id="dark" onclick="bgy()">🔆 Light</BUTTON>
+        </p>
+    </header>
+    
+
+    <script>
+        function bgy(){
+            const back=document.getElementById('dark');
+            let title=document.getElementById("dark");
+            back.addEventListener("click",()=>{
+                background=document.body.style.background;
+
+                if(background==='white'){
+                    document.body.style.background="#161616";
+                    title.innerText="🌓 Dark";
+                    title.style.background="grey";
+                }
+                else{
+                   document.body.style.background=" white";
+                   title.innerText="🔆 Light";
+                   title.style.background="white";
+                 // this program codes were written by Outcast DHO '''''' Outcast @2025                   
+                }
+            });
+        }
+        function bag(){
+            document.body.style.background="white";
+        }
+        window.onload=bag();
+           // this program codes were written by Outcast DHO '''''' Outcast @2025     
+        
+    document.addEventListener('DOMContentLoaded', () => {
+    const logg=document.getElementById("logging");
+    let sign=JSON.parse(localStorage.getItem("logging"));
+    let but=document.getElementById('log');
+      if(sign){
+        logg.style.display="block";
+        but.style.display="none";
+      }
+      else{
+        logg.style.display="none";
+        but.style.display="block";
+      }
+// this program codes were written by Outcast DHO '''''' Outcast @2025
+    });
+/*
+    this program was written by OUTCAST DHO as part of his personel projects and personal growth. 
+    The program is not linked to mpesa or bank accounts as it is not yet secure as it uses local storage for storing of the used data which is vulnarable to cross site scripting(XSS) which might lead to unauthorize acces of personal data.
+    those who will interact with it during its 2months deployment,are STRICTLY WARNERD NOT to use personal information while exploring the website, this information include; PERSONAL IDENTIFICATION NUMBER(PIN),PASSWORDS,BANK ACCOUNT NUMBER or even actual USERNAMES and PHONE NUMBER.
+    
+    the only products that are available to shopped virtually, are those ones in the PRODUCTS window, because, they have been set up using HTML and CSS the other products in home window and promos were set up using Javascript and yet it's not working properly.   
+
+    PLEASE BE WARNED THAT THE PRODUCTS AND THEIR PRICES ARE NOT REAL .
+
+     this program codes were written by Outcast DHO '''''' Outcast @2025
+*/
+    </script>
+</body>
+</html>

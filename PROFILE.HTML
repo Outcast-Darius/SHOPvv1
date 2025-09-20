@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>signing in</title>
+    <style>
+        body{
+            background: #161616;
+            padding: 0;
+            margin: 0;
+            flex-direction: column;
+            display: flex;
+            height: 100vh;
+        }
+        form{
+            box-sizing: border-box;
+            margin-left: 30%;
+            height: auto;
+            margin-top: 8%;
+            width: auto;
+            border-radius: 10px;
+            padding: 15px 20px;
+            box-shadow: 0 0 20px ;
+            margin-right: 30%;
+            color: rgb(78, 78, 78);
+        }
+        form:hover{
+            box-shadow: 0 0 15px blue;
+            transition: .3s ease-in-out;
+            width: auto;
+        }
+        fieldset{
+            border-radius: 5px;
+            font-size: 1.3em;
+            color: rgb(10, 0, 0);
+            border-width: 1.5px;
+            border-color: black;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 5px white;
+            border: 0;
+            
+        }
+        sup{
+            color:  red;
+        }
+        input{
+            width: 96%;
+            background: aliceblue;
+            height: 35px;
+            font-size: 1.1em;
+            color: black;
+            border-radius: 5px;
+            
+            padding-left: 10px;
+            padding-right: 10px;
+            font-family: 'Times New Roman', Times, serif;
+        }
+        #main{
+            border: 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgb(165, 164, 164);
+            margin-bottom: 10px;
+            width: 90%;
+        }
+       
+        h1{
+            color: orangered;
+            margin-left: 40%;
+        }
+        hr{
+            width: 100%;
+            color: black;
+            margin-bottom: 20px;
+        }
+        #log{
+            height: 25px;
+            border-radius: 10px;
+            background-color: #ff4500;
+            font-weight: bold;
+            box-shadow: 1px 3px 2px;
+            border: 0;
+            width: 100%;
+            text-align: center;
+
+        }
+        #log:hover{
+            background: #dd4109;
+            box-shadow: 2px 3px 5px #dd4109;
+            padding: 6px 10px;
+            transition: .5s ease-in-out;
+            border: 0;
+            color: white;
+            height: 30px;
+            font-weight: 700;
+        }
+        #mode{
+            margin-left: 90%;
+            
+        }
+        .mode{
+            height: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 5px;
+            border: 0;
+            font-weight: bold;
+        }
+        .mode:nth-child(2):hover{
+            background: rgb(10, 10, 10);
+            color: white;
+            box-shadow: 0 3px 5px;
+            padding: 5px 10px;
+        }
+        .mode:nth-child(1):hover{
+            padding: 5px 10px;
+            box-shadow: 0 5px 5px;
+        }
+        #cancel{
+            height: 25px;
+            margin-top: 15px;
+            border-radius: 10px;
+            background: gray;
+            border: 0;
+        }
+        #cancel a{
+            font-weight: bold;
+            color: white;
+           
+        }
+        #cancel:hover{
+            background-color: rgb(124, 22, 22);
+            box-shadow: 0 5px 5px;
+            padding: 5px 10px;
+            transition: .5s ease-in-out;
+        }
+        
+        a{
+            color: blue;
+            text-decoration: none;
+            font-weight: 700;
+
+        }
+        nav{
+            width: 500px;
+            height: 40px;
+            border-radius: 10px;
+            background-color: white;
+            margin-left: 35%;
+            margin-top: 1px;
+            padding-top: 10px;
+            position: fixed;
+            box-shadow: 0 5px 5px;
+        }
+        nav a{
+            color: black;
+            margin-left: 140px;
+            font-size: 1.1em;
+        }
+        nav a:hover{
+            border-block-end: 3px solid black;
+            font-size: 1.3em;
+            font-weight: bold;
+            transition: .4s;
+        }
+        header{
+            background: rgb(239, 248, 248);
+            height: 135px;
+            box-shadow: 0 5px 10px;
+            padding-bottom: 15px;
+            margin-bottom: 0;
+        }
+        h3{
+            margin-left: 40%;
+            color: orangered;
+            text-shadow: 0 2px 10px black;
+            margin-top: 0;
+            font-size: 1.5em;
+            margin-bottom: 0;
+        }
+        #forg{
+            color: rgb(0, 162, 255);
+            font-weight: normal;
+
+        }
+        #cr{
+            width: 100%;
+            align-self: center;
+            text-align: center;
+            border-radius: 10px;
+            border: 0;            
+            box-shadow: 0 2px 3px ;
+            padding-top: 5px;
+            padding-bottom: 5px;
+        }
+        #cr:hover{
+            background: #47d8f1;
+            transition: .5s;
+            text-shadow: 1px 1px 2px white;
+            
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h3>OPG SUPERMARKET</h3>
+        
+        <p id="mode">
+            <!--<button class="mode" id="white" onclick="white()">Light</button>-->
+            <button class="mode" id="dark" onclick="dark()">🔆 Light</button>
+        </p>
+    </header>
+    <form name="login" action="">
+        <h1>LOGIN</h1>
+        <hr color="black" width="100%">
+        <fieldset id="main">
+            <fieldset>
+            <LEGEND>USERNAME<sup>*</sup></LEGEND>
+            <INPUT id="name" autocomplete="additional-name" type="text" minlength="6" />
+        </fieldset>
+        <fieldset>
+            <legend>PASSWORD<sup>*</sup></legend>
+            <INPUT id="pass" TYPE="PASSWORD" minlength="8" maxlength="16"/>
+        </fieldset>
+        </fieldset>
+        <BUTTON id="log" title="log in">Sign in</BUTTON>
+        <p>
+            <a href="FORGOT.HTML" id="forg">forgot Password</a><p>
+            New to OPG?  <br>
+            <button id="cr"><a href="CREATE.HTML">Sign Up</a></button>
+            <BR>
+                <BUTTON id="cancel"><a href="index.html">Home</a></BUTTON>
+    </form>
+    <script>
+        
+       
+const name=[];
+document.getElementById("name").innerText=name;
+
+        document.getElementById("log").addEventListener("click",function(e){
+            e.preventDefault();
+
+            const pass=document.getElementById("pass").value.trim();
+            const name=document.getElementById("name").value.trim();
+            let logging=document.getElementById("name").innerText;
+            //const passw=localStorage.getItem("password");
+            const namess=localStorage.getItem("namess");
+            const passw = JSON.parse(localStorage.getItem("password"));
+// this program codes were written by Outcast DHO '''''' Outcast @2025
+            localStorage.setItem("namesss",JSON.stringify(String(name)));
+            localStorage.setItem("logging", JSON.stringify(name));
+
+            if(name && pass){
+                if(passw &&passw.pass===pass &&passw.names===name || passw.names===namess){
+                const logging=localStorage.getItem("logging");
+                alert("Welcome " +logging+ " to OPG SUPERMARKET");
+                window.location.href="PRODUCT.HTML";
+                localStorage.removeItem("cart");
+                }
+                else if(namess && !(passw.pass="")){
+                    alert("Please enter correct details.");
+                }
+                else{
+                    alert("Your credentials does not match.\n It's either you are not registered or you used wrong details.");
+                   
+                }
+            }// this program codes were written by Outcast DHO '''''' Outcast @2025
+            else{
+                if(name && !(pass)){
+                    alert('Please fill in your password!');
+                }
+                else if(pass && !(name)){
+                    alert('Please fill in your name!');
+                }
+                else{
+                 alert("Please fill in all fields!");
+                }
+            }
+        });
+    
+        
+
+
+    function dark(){
+        const dark=document.getElementById("dark");
+
+        dark.addEventListener("click",()=>{
+            let title=document.getElementById("dark");
+            let background=document.body.style.background;
+            if(background==="white"){
+                document.body.style.background="#161616";
+                title.innerText="🌓 Dark";
+                title.style.background="grey";
+            }
+            else{
+                document.body.style.background="white";
+                title.innerText="🔆 Light";
+                title.style.background="white";
+            }
+        });
+    }
+    function modes(){
+        document.body.style.background="white";
+    }
+
+    window.onload=modes();
+
+    </script>
+</body>
+</html>

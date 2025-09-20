@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>forgot password</title>
+    <style>
+        body{
+            background: #161616;
+            padding: 0;
+            margin: 0;
+            flex-direction: column;
+            display: flex;
+            height: 100vh;
+        }
+        form{
+            box-sizing: border-box;
+            margin-left: 30%;
+            height: auto;
+            margin-top: 3%;
+            width: auto;
+            border-radius: 10px;
+            padding: 15px 20px;
+            box-shadow: 0 0 20px ;
+            margin-right: 30%;
+            color: rgb(78, 78, 78);
+        }
+        form:hover{
+            box-shadow: 0 0 15px blue;
+            transition: .3s ease-in-out;
+            width: auto;
+        }
+        fieldset{
+            border-radius: 5px;
+            font-size: 1.3em;
+            color: rgb(10, 0, 0);
+            border-width: 1.5px;
+            border-color: black;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 5px white;
+            border: 0;
+        }
+        input{
+            width: 96%;
+            background: aliceblue;
+            height: 35px;
+            font-size: 1.0em;
+            color: black;
+            border-radius: 5px;
+            font-weight: normal;
+            padding-left: 10px;
+            padding-right: 10px;
+            font-family: 'Times New Roman', Times, serif;
+        }
+        #main{
+            border: 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgb(165, 164, 164);
+            margin-bottom: 10px;
+        }
+        
+        h1{
+            color: orangered;
+            margin-left: 10%;
+            font-size:1.5em;
+        }
+        hr{
+            width: 100%;
+            color: black;
+            margin-bottom: 20px;
+        }
+        #mode{
+            margin-left: 90%;
+            
+        }
+        .mode{
+            height: 25px;
+            border-radius: 10px;
+            font-weight: bold;
+            border: 0;
+            box-shadow: 0 2px 10px;
+        }
+        .mode:nth-child(2):hover{
+            background: rgb(10, 10, 10);
+            color: white;
+            box-shadow: 0 3px 5px;
+            padding: 5px 10px;
+        }
+        .mode:nth-child(1):hover{
+            padding: 5px 10px;
+            box-shadow: 0 5px 5px;
+        }
+        #cancel{
+            height: 25px;
+            margin-top: 15px;
+            border-radius: 8px;
+            background: gray;
+        }
+        #cancel a{
+            font-weight: bold;
+            color: white;
+        }
+        #cancel:hover{
+            background-color: rgb(124, 22, 22);
+            box-shadow: 0 5px 5px;
+            padding: 5px 10px;
+        }
+        
+        a{
+            color: blue;
+            text-decoration: none;
+        }
+        header{
+            background: rgb(239, 248, 248);
+            height: 100px;
+            box-shadow: 0 5px 10px;
+            padding-bottom: 15px;
+            margin-bottom: 0;
+        }
+        h3{
+            margin-left: 40%;
+            color: orangered;
+            text-shadow: 0 2px 10px black;
+            margin-top: 0;
+            
+            margin-bottom: 0;
+            font-size: 2.5em;
+        }
+        #send{
+            height: 25px;
+            border-radius: 8px;
+            background-color: rgb(3, 100, 68);
+            font-weight: bold;
+        }
+        #send:hover{
+            background: green;
+            box-shadow: 0 2px 5px green;
+            padding: 4px 10px;
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h3>OPG SUPERMARKET</h3>
+       
+        <p id="mode">
+            <!--<button class="mode" id="white" onclick="white()">Light</button>-->
+            <button class="mode" id="dark" onclick="dark()">🔆 Light</button>
+        </p>
+    </header>
+    <form name="forgot" action="">
+        <h1>REQUEST VERIFICATION CODE</h1>
+        <HR color="black" width="100%">
+        <P id="text">
+            Enter either your email address or phone number to receive a 6 digit  password reset code.
+        </P>
+        <fieldset id="main">
+            <fieldset>
+            <legend>PHONE NUMBER</legend>
+            <INPUT TYPE="TEL" minlength="10" maxlength="13" id="tel"/>
+        </fieldset>
+        <fieldset>
+            <legend>EMAIL</legend>
+            <INPUT TYPE="email"  id="email"/>
+        </fieldset>
+        </fieldset>
+        <p>
+            <button id="send">SEND</button>
+            <br>
+            <button id="cancel"><a href="PROFILE.HTML">Back</a></button>
+    </form>
+    <script>
+        const next=document.getElementById("send").addEventListener("click",(e)=>{
+            e.preventDefault();
+            const email=document.getElementById("email").value.trim();
+            const tel=document.getElementById("tel").value.trim();
+// this program codes were written by Outcast DHO '''''' Outcast @2025
+            if(email && tel){
+                alert("A 6 digit code will be sent to both your email and phone number.\n Use it in the next page");
+                window.location.href="VERIFY.HTML";
+            }
+            else if(email || tel){
+                if(email){
+                    alert("A 6 digit verification code has been sent to your email.\n Use it in the next page.");
+                    window.location.href="VERIFY.HTML";
+                }
+                else{
+                    alert("A 6 digit verification code has been sent to your phone number.\n Use it in the next page.");
+                    window.location.href="VERIFY.HTML";
+                }
+            }
+            // this program codes were written by Outcast DHO '''''' Outcast @2025
+            else{
+                alert("Please fill in atleast one field.");
+            }
+        });
+
+          
+        function dark(){
+            const dark=document.getElementById("dark");
+            let title=document.getElementById("dark");
+            dark.addEventListener("click",function(dark){
+            
+                let background=document.body.style.background;
+                if(background==="white"){
+                    document.body.style.background="#161616";
+                    title.innerText="🌓 Dark";
+                    title.style.background="grey";
+                }// this program codes were written by Outcast DHO '''''' Outcast @2025
+                else{
+                    document.body.style.background="white";
+                    title.innerText="🔆 Light";
+                    title.style.background="white";
+                }
+            });
+        }
+        function modes(){
+            document.body.style.background="white";
+        }// this program codes were written by Outcast DHO '''''' Outcast @2025
+    
+        window.onload=modes();
+    </script>
+</body>
+</html>

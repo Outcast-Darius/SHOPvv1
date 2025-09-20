@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>details update</title>
+    <style>
+         body{
+            display: flex;
+            flex-direction: column;
+            margin: 0;
+            justify-content: center;
+            align-items: center;
+        }
+        form{
+          box-shadow: 0 0 25px rgb(209, 208, 208);  
+          border-radius: 10px;
+             padding: 5%;
+             align-items: center;
+             text-align: center;
+            width: 30%; 
+            height: auto;
+            margin-top: 5%;
+        }
+        form:hover{
+            box-shadow: 0 0 25px blue;
+            transition: .5s ease-in-out;
+        }
+        #dark{
+            margin-left: 85%;
+            margin-top: 0;
+        }
+        #dark:hover{margin-top: 2px;
+            padding: 5px;
+        }
+        button{
+            border-radius: 10px;
+            border: 0;
+            padding: 5px;
+            box-shadow: 0 2px 5px;
+            margin-top: 5%;
+        }
+        button:hover{
+            padding: 6px;
+            background-color: #02fe02;
+            transition: .3s ease-in-out;
+            box-shadow: 0 2px 5px blue;
+        }
+        h2{
+            color: goldenrod;
+            text-shadow: 1.5px 1px 1px orange;
+        }
+        nav{
+            background-color: white;
+            align-items: center;
+            text-align: center;
+            width: 60%;
+            margin-left: 15%;
+            box-shadow: 0 2px 10px;
+            padding: 10px;
+            height: auto;
+            border-radius: 10px;
+        }
+        nav a{
+            margin-left: 1%;
+            text-decoration: none;
+            font-weight: bold;
+            color: black;
+        }
+        nav a:hover{
+            font-size: large;
+            border-block-end: 2px solid black;
+            transition: .3s ease-in-out;
+        }
+        header{
+            background: aliceblue;
+            width: 30%;
+            box-shadow: 0 2px 3px;
+            border-bottom-left-radius: 5px;
+            border-bottom-right-radius: 5px;
+            height: 3%;
+            padding: 5px;
+        }
+        input{
+            width: 100%;
+            border-radius: 5px;
+            height: 30px;
+            border: 0;
+            background-color: aliceblue;
+            font-size: large;
+            font-family: 'Times New Roman', Times, serif;
+            padding-left: 10px;
+        }
+        #photos{
+            width: 100px;
+            height: 100px;
+            display: none;
+            border:1px solid #f0f8ff ;
+        }
+
+    </style>
+
+</head>
+<body>
+     <header>
+         <nav>
+            <a href="index.html">🏠Home</a>
+            <a href="ACCOUNT.HTML">🧾Account</a>
+            <a href="CART.HTML">🛒Cart</a>
+        </nav>
+        <button id="dark">🔆Light</button>
+    </header>
+    <form id="update" action="" method="post">
+        <H1>PROFILE PHOTO</H1>
+
+        <fieldset>
+            <legend>UPLOAD PROFILE PHOTO</legend>
+            <INPUT id="photos" type="file" accept=".JPG,.PNG,.GIF" placeholder="upload photo"/>
+            
+        </fieldset>
+        <INPUT id="photo" type="file"/>
+
+        <button type="submit">SAVE</button>
+    </form>
+    <SCRipt>
+        const back=document.getElementById('dark');
+            let title=document.getElementById("dark");
+            back.addEventListener("click",()=>{
+                background=document.body.style.background;
+                const update=document.getElementById("update");
+                if(background==='white'){
+                    document.body.style.background="#161616";
+                    title.innerText="🌓 Dark";
+                    title.style.background="grey";
+                    
+                }
+                else{
+                   document.body.style.background=" white";
+                   title.innerText="🔆 Light";
+                   title.style.background="white";
+                                    
+                }
+            });
+           function bag(){
+            document.body.style.background="white";
+        }
+        window.onload=bag(); 
+const pic=document.getElementById("photos");
+localStorage.setItem("pic",JSON.stringify(pic));
+
+pic.addEventListener("change",(e)=>{
+    const dis=this.dis;
+    if(dis){
+   const reader=new FileReader();
+   reader.onload=function () {
+    const show=localStorage.getItem("pic");
+show=pic.innerText;
+const pics=document.getElementById("photo");
+    pics.src=reader.result;
+    pics.style.display='block';
+   };
+reader.readAsDataURL(dis);
+}
+});
+
+    </SCRipt>
+</body>
+</html>

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>promos</title>
+    <style>
+        body{
+            background: #161616;
+            padding: 0 20px;
+            margin-top: 0%;
+            padding-top: 0%;
+        }
+        .container{
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .promo{
+            box-shadow: 0 0 15px;
+            text-align: center;
+            background: white;
+            border-radius: 10px;
+            justify-content: center;
+            align-items: center;
+            height: auto;
+            width: 250px;
+            padding: 17px;
+        }
+        .promo:hover{
+            width: 260px;
+            transition: .5s;
+            box-shadow: 0 10px 10px blue;
+        }
+        .promo img{
+            width: 220px;
+            object-fit: cover;
+            height: 200px;
+            border: 0;
+            border-radius: 5px;
+            border-block-end: 3px solid orangered;
+        }
+        .promo h2{
+            font-size: 1.2em;
+            margin: 10px 0;
+        }
+        .promo #price{
+            color: rgb(168, 4, 4);
+            text-decoration: line-through;
+            font-weight: bold;
+            text-decoration-style: double;
+            margin-bottom: 0;
+        }
+        .promo #Price{
+            color: green;
+            font-size: 1.2em;font-weight: bold;
+            margin-top: 0;
+        }
+        .promo button{
+            background: #ff6f00;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .promo button:hover{
+            background: #e65c00;
+            padding: 12px 20px;
+            transition: .3s ease;
+            box-shadow: 0 5px 5px;
+        }
+        .slider{
+            overflow: hidden;
+            width: 800px;
+            height: 500px;
+            border-color: black;
+            background: rgb(245, 241, 241);
+            backdrop-filter: blur(30px);
+            border-radius: 10px;
+            margin-top: 2%;
+            margin-bottom: 3%;
+            margin-left: 20%;
+        }
+        .slides{
+            width: 3200px;
+            display: flex;
+            height: 400px;
+            animation: slide 10s infinite;
+            animation-direction: alternate-reverse;
+            border-radius: 6px;
+            border: 0;
+        }
+        .slide{
+            width: 800px;
+            height: 500px;
+            border: 0;
+            border-radius: 6px;
+            object-fit: cover;
+        }
+        @keyframes slide{
+            0%{transform: translateX(-800px);}
+            25%{transform: translateX(-1600px);}
+            50%{transform: translateX(-2400px);}
+            75%{transform: translateX(-3200px);}
+            100%{transform: translateX(0px);}
+        }
+        h1{
+            color: orangered;
+            margin-left: 35%;
+            size: 2.0em;
+            margin-bottom: 0;
+            margin-top: 0;
+        }
+        header{
+            margin-top: 0%;
+            height: 110px;
+            box-shadow: 0 5px 10px black;
+            width: 100%;
+            background-color: azure;
+            position: static;
+            margin-right: 0;
+            margin-left: 0;
+            border-radius: 5px;
+            padding-bottom: 15px;
+            padding-top: 0;
+        }
+        nav{
+            background: white;
+            width: 750px;
+            margin-left: 25%;
+            height: 30px;
+            padding-top: 10px;
+            margin-top: 0px;
+            border-radius: 10px;
+            margin-bottom: -40px;
+            box-shadow: 0 5px 10px;
+        }
+        nav a{
+            margin-left: 150px;
+            text-decoration: none;
+            color: black;
+        }
+        nav a:hover{
+            font-weight: bold;
+            border-block-end: 3px solid black;
+            transition: .3s ease-in-out;
+            font-size: 1.1em;
+        }
+       #dark{
+        margin-left: 88%;
+        
+    }
+    #dark{
+        border-radius: 5px;
+        border: 0;
+        box-shadow: 0 2px 1px;
+        border-radius: 10px;
+        height: 25px;
+        margin-top: 7px;
+    }
+        #dark:hover{
+            box-shadow: 0 5px 10px;
+            padding: 5px 10px;
+            color:#000;
+        }
+        .mode button:nth-child(1):hover{
+            background-color: white;
+            box-shadow: 0 5px 10px;
+            padding: 5px 10px;
+            color: black;
+        }
+        h3{
+            margin-left: 40%;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 1.5em;
+            color: #ff3c00;
+        }
+        #log{
+            margin-left: 85%;
+            height: 30px;
+            border-radius: 10px;
+            background-color: rgb(194, 191, 191);
+            padding: auto;
+            border: 0;
+            margin-top: 0;
+            width: 75px;
+        }
+        #log:hover{
+            background-color: rgb(4, 243, 75);
+            padding: 5px ;
+            box-shadow: 0 5px 10px;
+            border: 0;
+            transition: .3s ease-in-out;
+        }
+        .logging{
+            margin-top: 0;
+             margin-left: 85%;
+             width: 40px;
+             height: 40px;
+             overflow: hidden;
+             border-radius: 50%;
+             box-shadow: 0 0 10px #02f002;
+             margin-bottom: 0;
+             display: block;
+    }
+    .logging img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+     #log a{
+            color: black;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>OPG SUPERMARKET</h1>
+        <nav>
+            <a href="HOME.HTML">🏠Home</a>
+            <a href="PRODUCT.HTML">🧩Products</a>
+            <a href="CART.HTML">🛒 Cart</a>
+        </nav>
+        <div class="logging" id="logging">
+  <a href="ACCOUNT.HTML"><img src="Image5.jpg" alt="profile picture" title="OPG USER ACCOUNT"></a>
+</div>
+<button id="log"><a href="PROFILE.HTML">Sign In</a></button>
+            <!--<button id="light" onclick="light()">Light</button> // this program codes were written by Outcast DHO '''''' Outcast @2025 -->
+        <button class="dark" id="dark" >🔆 Light</button>
+        
+    </header>
+    <h3>Products on promotion</h3>
+    <div class="slider">
+        <div class="slides">
+            
+                <img src="Image4.jpg" alt="goods on promo" class="slide">
+                <img src="Image6.jpg" alt="goods on promo" class="slide">
+                <img src="Image9.jpg" alt="goods on promo" class="slide">
+                <img src="Image14.jpg" alt="goods on promo" class="slide">
+            
+        </div>
+    </div>
+    <h3>CRAZZY OFFERS</h3>
+    <div class="container" id="productsContainer">
+        <!--Products on promotion will be displayed here // this program codes were written by Outcast DHO '''''' Outcast @2025 -->
+    </div>
+    <script>
+        const items=[
+        {
+            id:"1",
+            name:"Mwea Premium White Rice",
+            Description:" 5kg white and fluffy rice from Mwea",
+            price:800,
+            Price:500,
+            image:"Image13.jpg",
+            category:"Grains"
+        },
+        {
+            id:"2",
+            name:"Pishori Rice",
+            Description:" 5kg white and fluffy rice from Mwea",
+            price:900,
+            Price:550,
+            image:"Image16.jpg",
+            category:"Grains"
+        },
+        {
+            id:"3",
+            name:"Golden Fry",
+            Description:" 5L cholestral free cooking oil",
+            price:1800,
+            Price:1300,
+            image:"Image23.jpg",
+            category:"Spices"
+        },
+        {
+            id:"4",
+            name:"fresh fri",
+            Description:" 5L premium cooking oil",
+            price:1500,
+            Price:999,
+            image:"Image23.jpg",
+            category:"Spices"
+        },
+        {
+            id:"5",
+            name:"Denim Jeans",
+            Description:" Fashion Quality Jeans for MEN",
+            price:1800,
+            Price:1200,
+            image:"Image14.jpg",
+            category:"Clothing"
+        },
+        {
+            id:"6",
+            name:"AIR MAX 1",
+            Description:" Fashion style shoes.",
+            price:4500,
+            Price:3500,
+            image:"Image12.jpg",
+            category:"Clothing"
+        },
+        {
+            id:"7",
+            name:"SAMSUNG SMART TV",
+            Description:"43'' smart Tv with curved screen.  ",
+            price:49800,
+            Price:42500,
+            image:"Image10.jpg",
+            category:"Electronocs"
+        },
+        {
+            id:"8",
+            name:"Samsung Sound Bar",
+            Description:"3D sound effect for both internal and external Use",
+            price:60000,
+            Price:50000,
+            image:"Image7.jpg",
+            category:"Electronics"
+        }
+        ];
+
+        const productsContainer=document.getElementById("productsContainer");
+
+        function displayItems(itemFilter){
+            
+            productsContainer.innerHTML='';
+            itemFilter.forEach(item=>{
+                const promo=document.createElement('div');
+                promo.classList.add('promo');
+
+                promo.innerHTML=`<img src="${item.image}" alt="${item.name}">
+                <h2>${item.name}</h2>
+                <p>${item.Description}</>
+                <p id="price">was ksh.${item.price}</p>
+                <p id="Price">Now Ksh.${item.Price}</p>
+                <button id= data-id=${item.id}>Add to Cart</button>`;
+                productsContainer.appendChild(promo);
+            }); 
+        }
+        displayItems(items);
+
+        const dark=document.getElementById("dark");
+        const light=document.getElementById("light");
+
+        dark.addEventListener("click",()=>{
+            let title=document.getElementById("dark");
+            let back=document.body.style.background;
+            if(back==="white"){
+                document.body.style.background="#161616";
+                title.innerText="🌓 Dark";
+                title.style.background="grey";
+            }
+            else{
+                document.body.style.background="white";
+                title.innerText="🔆 Light";
+                title.style.background="white";
+            }
+        });
+
+     
+// this program codes were written by Outcast DHO '''''' Outcast @2025
+        function white(){
+            document.body.style.background="white";
+        }
+
+        window.onload=white();
+         document.addEventListener('DOMContentLoaded', () => {
+    const logg=document.getElementById("logging");
+    let sign=JSON.parse(localStorage.getItem("logging"));
+    const but=document.getElementById("log");
+      if(sign){
+        logg.style.display="block";
+        but.style.display="none";
+      }
+      else{
+        logg.style.display="none";
+        but.style.display="block";
+      }
+// this program codes were written by Outcast DHO '''''' Outcast @2025
+    });
+    </script>
+</body>
+</html>

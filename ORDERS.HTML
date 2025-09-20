@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>placed orders</title>
+    <style>
+
+         body{
+            background: #161616;
+            justify-content:center;
+            align-items: center;
+            flex-direction: column;
+            display: flex;
+            min-height: 100vh;
+            margin-top: -7%;
+        }
+        #dark{
+            margin-left: 80%;
+            margin-top: 0;
+        }
+        #dark{
+            border-radius: 10px;
+            height: 20px;
+            border: 0;
+            box-shadow: 0 2px 5px;
+            font-size: small;
+            padding: 0;
+            padding-right: 3px;
+        }
+        nav{
+            width: 60%;
+            padding: 2px 20px;
+            background: white;
+            border-radius: 10px;
+            align-items: center;
+            align-content: center;
+            width: 60%;
+            height: auto;
+            margin-left:5%; 
+            margin-right: 30%;
+            box-shadow: 0 5px 15px black;
+            margin-bottom: -35px;
+        }
+        nav a{
+            padding-right: 0px;
+            width: 100%;
+            margin-left:2%;
+            text-decoration: none;
+            align-self: center;
+            color: black;
+        }
+        nav a:hover{
+            border-block-end: 3px solid black;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: .5s ease-in-out;
+        }
+         header{
+            background: rgb(239, 248, 248);
+            height: auto;
+            box-shadow: 0 5px 10px;
+            padding-bottom: 15px;
+            margin-bottom: 0;
+            position: static;
+            width: 30%;
+        }
+         h3{
+            margin-left: 40%;
+            color: orangered;
+            text-shadow: 0 2px 10px black;
+            margin-top: 0;
+            font-size: 2.0em;
+            margin-bottom: 0;
+        }
+         table{
+            padding: 10px 15px;
+            border-radius: 10px;
+            box-shadow: 0 0 30px rgb(190, 190, 190);
+            width: 30%;
+            margin: 20px 10px;
+            margin-left: 1%;
+        }
+        th{
+            border-style: solid;
+            border-color: black;
+            border-radius: 3px;
+            border-width: 1.5px;
+            box-shadow: 0 0 20px grey;
+            text-shadow: 0 0 10px whitesmoke;
+            backdrop-filter: blur(30px);
+            font-family: 'Times New Roman', Times, serif;
+        }
+        td{
+            border-style: solid;
+            border-color: black;
+            border-radius: 3px;
+            background-color: white;
+            border-width: 1.2px;
+            color: black;
+            padding: 5px 20px;
+            font-family: 'Times New Roman', Times, serif;
+        }
+         #log{
+            margin-left: 85%;
+            height: 30px;
+            border-radius: 10px;
+            background-color: rgb(194, 191, 191);
+            padding: auto;
+            border: 0;
+            margin-top: 0;
+            width: 75px;
+            display: block;
+        }
+        #log:hover{
+            background-color: rgb(4, 243, 75);
+            padding: 5px ;
+            box-shadow: 0 5px 10px;
+            border: 0;
+            transition: .3s ease-in-out;
+        }
+        .logging{
+            margin-top: -10%;
+             margin-left: 85%;
+             width: 25px;
+             height: 25px;
+             overflow: hidden;
+             border-radius: 50%;
+             box-shadow: 0 0 10px #02f002;
+             margin-bottom: 5px;
+             display: block;
+    }
+    .logging img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+     #log a{
+            color: black;
+            text-decoration: none;
+        }
+#order{
+    font-size: 1.5em;
+    font-weight: 700;
+    text-align: center;
+    font-family: 'Times New Roman', Times, serif;
+    text-decoration: underline;
+    margin-bottom: 0;
+    color: rgb(197, 91, 91);
+}
+    </style>
+</head>
+<body>
+    <header>
+        <h3>OPG </h3>
+        <nav>
+            <a href="index.html">🏠Home</a>
+            <a href="Product.HTML">🧩Products</a>
+            <a href="CART.HTML">🛒Cart</a>
+        </nav>
+          <div class="logging" id="logging">
+  <a href="ACCOUNT.HTML"><img src="Image5.jpg" alt="profile picture" title="OPG USER ACCOUNT"></a>
+</div>
+<button id="log"><a href="PROFILE.HTML">Sign In</a></button>
+
+        <BUTTON class="mode" id="dark" onclick="bgy()">🔆Light</BUTTON>
+    </header>
+    <table>
+        <thead>
+        <tr id="tt"><th>PRODUCTS</th><th>PRICE</th><!--<th id="day">Date</th>--></tr>
+        </thead>
+    <tbody id="cart-items">
+        <!--your orders will be injected here using javascript-->
+    </tbody>
+</table>
+<p id="order">Orders:<p id="products"></p>
+<!--<button onclick="printing">Print</button>-->
+</p>
+    <script>
+const cartTotalElement = document.getElementById('cartTotal');
+        function displayCart() {
+            
+            let carts = JSON.parse(localStorage.getItem("cart")) || [];
+            let cartItems = document.getElementById("cart-items");
+            let total = 0;
+                      
+            cartItems.innerHTML=[''] ; // Clear existing items
+          
+            carts.forEach(item => {
+                let row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${item.name}</td>
+          <td>${item.price}</td>
+          
+        `;
+        cartItems.appendChild(row);
+        total += item.price;
+       
+      });
+      //cartTotalElement.textContent = total;
+     
+        
+      let cartTotal = JSON.parse(localStorage.getItem("cart")) || [];
+      cartTotal.push({total });
+      let totall=cartTotalElement;
+      localStorage.setItem("cartTotal", JSON.stringify(Number(total)));
+
+    }
+    displayCart(cartTotalElement);
+    let cart=localStorage.getItem('cart'); 
+     //let carrt=cart.name;
+    const products=document.getElementById("products").innerText=cart;
+     
+
+   // this program codes were written by Outcast DHO '''''' Outcast @2025
+        function bgy(){
+            const back=document.getElementById('dark');
+            let title=document.getElementById("dark");
+            let tt=document.getElementById("tt");
+            back.addEventListener("click",()=>{
+                background=document.body.style.background;
+
+                if(background==='white'){
+                    document.body.style.background="#161616";
+                    title.innerText="🌓 Dark";
+                    title.style.background="grey";
+                    let pp=document.getElementById("products");
+                    pp.style.color="white";
+                    tt.style.color="white";
+                }
+                else{
+                   document.body.style.background=" white";
+                   title.innerText="🔆 Light";
+                   title.style.background="white";
+                   let pp=document.getElementById("products");
+                    pp.style.color="black";
+                    tt.style.color="black";                
+                }
+            });
+        }
+        function bag(){
+            document.body.style.background="white";
+        }
+        window.onload=bag();
+        document.addEventListener('DOMContentLoaded', () => {
+    const logg=document.getElementById("logging");
+    let sign=JSON.parse(localStorage.getItem("logging"));
+    let but=document.getElementById("log");
+      if(sign){
+        logg.style.display="block";
+        but.style.display="none";
+      }
+      else{
+        logg.style.display="none";
+        but.style.display="block";
+      }
+// this program codes were written by Outcast DHO '''''' Outcast @2025
+    });
+    function printing(){
+
+        const order=localStorage.parse.getItem("cart");
+        order.
+print.prototype(order);
+    }
+
+
+    </script>
+</body>
+</html>

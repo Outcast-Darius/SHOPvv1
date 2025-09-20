@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>password creation</title>
+    <style>
+        body{
+            height: 100vh;
+            flex-direction: column;
+            margin: 0;
+            display: flex;
+            background-color: #161616;
+            padding-bottom: 40px;
+        }
+        header{
+            background-color: azure;
+            box-shadow: 0 5px 10px;
+            border-radius: 5px;
+            padding-top: 5px;
+            border: 0;
+            height: 100px;
+            padding-bottom: 27px;
+        }
+        form{
+            display: flex;
+            margin-top: 40px;
+            width: 600px;
+            justify-content: center;
+            box-shadow: 0 0 20px rgb(179, 178, 178);
+            border-radius: 10px;
+            padding: 10px 25px;
+            flex-direction: column;
+            height: auto;
+            margin-left: 32%;
+            margin-bottom: 50px;
+        }
+        form:hover{
+            box-shadow: 0 0 25px blue;
+            transition: .4s all;
+            width: 605px;
+            height: auto;
+        }
+        #dark{
+            margin-left: 90%;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+        #dark{
+            height: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 2px;
+            border: 0;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .dark:hover{
+            box-shadow: 0 3px 5px blue;
+            padding: 6px 10px;
+        }
+        .mode:nth-child(1):hover{
+            padding: 5px 10px;
+            box-shadow: 0 5px 5px;
+        }
+        a{
+            text-decoration: none;
+            color: black;
+            font-weight: bold;
+        }
+        h2{
+            color: orangered;
+            font-size: 2em;
+            margin-top: 0;
+            margin-bottom:0 ;
+            margin-left: 42%;
+        }
+        #cancel{
+            border-radius: 8px;
+            background-color: rgb(145, 143, 143);
+            margin-top: 0px;
+            margin-bottom: 30px;
+            height: 30px;
+            width: 50px;
+            margin-left: 15px;
+            border: 0;
+        }
+        #cancel:hover{
+            background-color: rgb(129, 32, 32);
+            border: 0;
+            padding: 5px 10px;
+            width: 55px;
+            box-shadow: 0 5px 5px;
+            transition: .5s ease-in-out;
+        }
+        h1{
+            color: orangered;
+            margin-left: 20%;
+            margin-top: 15px;
+            padding-top: 0;
+        }
+        #text{
+            color: rgb(19, 1, 1);
+            font-size: 1.3em;
+            margin-left: 10%;
+            text-shadow: 0 0 5px white;
+            padding-right: 10px;
+        }
+        input{
+            width: 100%;
+            height: 35px;
+            border-radius: 5px;
+            font-size: 1.2em;
+            padding-left: 10px;
+            background-color: aliceblue;
+             
+            font-family: 'Times New Roman', Times, serif;
+        }
+       
+        fieldset{
+            border-radius: 5px;
+            border-width: 3px solid;
+            border-color: black;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+            color: rgb(12, 0, 0);
+            text-shadow: 0 2px 5px white;
+            border: 0;
+        }
+        #main{
+            box-shadow: 0 2px 5px rgb(151, 151, 151);
+            border: 0;
+            border-radius: 8px;
+        }
+        #save{
+            width: 50px;
+            height: 30px;
+            border-radius: 8px;
+            background-color: rgb(13, 194, 13);
+            color: black;
+            font-weight: bold;
+            margin-left: 15px;
+            margin-bottom: 0px;
+            margin-top: 5px;
+            border: 0;
+        }
+        #save:hover{
+            background-color: rgb(5, 252, 5);
+            padding: 6px 10px;
+            box-shadow: 0 2px 5px;
+            transition: .5s ease-in-out;
+            color: white;
+            border: 0;
+            width: 55px;
+        }
+        sup{
+            color: red;
+        }
+        #pic{
+            font-size: small;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <H2>OPG SUPERMARKET</H2>
+        <nav> 
+    </nav>
+    
+       
+        <button class="dark" id="dark" onclick="dark()">🔆 Light</button>
+    
+    </header>
+    <form name="password" action="">
+        <h1>CREATE NEW PASSWORD</h1>
+        <P id="text">Create password that is atleast 8 digit long and contain special characters such as *,#,@,$</P>
+        <fieldset id="main">
+            <!--<fieldset>
+                <legend>PROFILE PICTURE<sup>*</sup></legend>
+                <input class="pin" type="file" accept=".jpg,.png,.GIF,.webP" name="pic" id="pic" />
+            </fieldset>
+            <fieldset>
+                <legend>USERNAME<sup>*</sup></legend>
+                <input class="pin" type="text" name="names" id="names" />
+            </fieldset>-->
+            <fieldset>
+            <legend>CREATE PASSWORD<sup>*</sup></legend>
+            <INPUT class="pin" id="pass" TYPE="PASSWORD" minlength="8" maxlength="16"/>
+        </fieldset>
+        <fieldset>
+            <legend>RE-ENTER PASSWORD<sup>*</sup></legend>
+            <INPUT class="pin" id="word" TYPE="PASSWORD" minlength="8" maxlength="16"/>
+        </fieldset>
+        </fieldset>
+        <button id="save">Save</button>
+        <br>
+        <button id="cancel"><a href="index.html">Home</a></button>
+    </form>
+    <script>
+           
+        function dark(){
+            const dark=document.getElementById("dark");
+    
+            dark.addEventListener("click",function(dark){
+                let title=document.getElementById("dark");
+                let background=document.body.style.background;
+                if(background==="white"){
+                    document.body.style.background="#161616";
+                    title.innerText="🌓 Dark";
+                    title.style.background="grey"
+                }
+                else{
+                    document.body.style.background="white";
+                    title.innerText="🔆 Light";
+                    title.style.background="white";
+                }
+            });
+        }
+        function modes(){
+            document.body.style.background="white";
+        }
+    
+        window.onload=modes();
+       
+        const save=document.getElementById("save");
+        const pass=document.getElementById("pass").value;
+        const word=document.getElementById("word").value;
+        const pin=document.getElementsByClassName('pin').value;
+
+       
+
+        save.addEventListener("click",(e)=>{
+            e.preventDefault();
+            const sec=["@","#","$","*"];
+           const names=localStorage.getItem("namesss");
+           const{namess}=names;
+            const input=document.getElementsByTagName("input").innerText;
+            const pass=document.getElementById("pass").value.trim();
+        const word=document.getElementById("word").value.trim();
+       // const pic=document.getElementById("pic").value.trim();
+            if(pass && word){
+            // this program codes were written by Outcast DHO '''''' Outcast @2025
+                if(pass.length===word.length){
+                    if(pass.length>=8){
+
+             alert("You have succesfully reset your password.");
+             window.location.href="PROFILE.HTML";
+                    }
+                    else{
+                        alert("Your passwords are too short.\n Please make them to be atleast 8 characters long.");
+                    }
+                }
+                 else{
+                    alert("Your password does not match.Please re-enter matching passwords. ");
+                 }           
+            }
+            else if(pass && !(word)){
+                alert("Please re-enter your password");
+            }// this program codes were written by Outcast DHO '''''' Outcast @2025
+            else if(word && !(pass)){
+                alert("Please fill in the first field");
+            }
+            else{
+                alert("Please Fill in the required fields.");
+            }
+           // this program codes were written by Outcast DHO '''''' Outcast @2025
+            localStorage.setItem("password",JSON.stringify({pass,names}));
+           
+        });
+
+       
+    </script>
+</body>
+</html>

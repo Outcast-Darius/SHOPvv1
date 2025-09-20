@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deposit</title>
+    <style>
+         body{
+            display: flex;
+            flex-direction: column;
+            margin: 0;
+            justify-content: center;
+            align-items: center;
+        }
+        form{
+          box-shadow: 0 0 25px rgb(209, 208, 208);  
+          border-radius: 10px;
+             padding: 2%;
+             align-items: center;
+             text-align: center;
+            width: 30%; 
+            height: auto;
+            margin-top: 5%;
+            text-shadow: -3px 2px 10px white ;
+        }
+
+        form:hover{
+            box-shadow: 0 0 25px blue;
+            transition: .5s ease-in-out;
+        }
+        #dark{
+            margin-left: 85%;
+            margin-top: 0;
+        }
+        #dark{
+            border-radius: 10px;
+            height: 25px;
+            border: 0;
+            box-shadow: 0 2px 5px;
+        }
+        header{
+            background: aliceblue;
+            width: 30%;
+            box-shadow: 0 2px 3px;
+            border-bottom-left-radius: 5px;
+            border-bottom-right-radius: 5px;
+            height: 3%;
+            padding: 5px;
+        }
+        nav{
+            background-color: white;
+            align-items: center;
+            text-align: center;
+            width: 60%;
+            margin-left: 15%;
+            box-shadow: 0 2px 10px;
+            padding: 10px;
+            height: auto;
+            border-radius: 10px;
+        }
+        nav a{
+            margin-left: 1%;
+            text-decoration: none;
+            font-weight: bold;
+            color: black;
+        }
+        nav a:hover{
+            font-size: large;
+            border-block-end: 2px solid black;
+            transition: .3s ease-in-out;
+        }
+         button{
+            border-radius: 10px;
+            border: 0;
+            padding: 5px;
+            box-shadow: 0 2px 5px;
+        }
+        button:hover{
+            padding: 6px;
+            transition: .3s ease-in-out;
+            box-shadow: 0 2px 5px blue;
+        }
+        select{
+            height: 25px;
+            border-radius: 5px;
+            background-color: rgb(171, 194, 245);
+            padding-left: 15px;
+
+        }
+        label{
+            font-family: 'Times New Roman', Times, serif;
+            font-weight: bold;
+        }
+        h1{
+            color: gold;
+            text-shadow: 1.5px 2px 1px orange;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html">🏠 Home</a>
+            <a href="ACCOUNT.HTML">🧾Account</a>
+            <a href="CART.HTML">🛒 Cart</a>
+        </nav>
+        <button id="dark">Light</button>
+    </header>               
+    <form name="deposit" id="deposit" action="">
+
+         <h1>FUNDS DEPOSIT</h1>
+        <hr width="100% height="5" color="black">
+        <p>Select your most prefered deposit mode</p>
+        <label id="modde"  for="mode">MODE :  </label><select id="mode">  
+            <option value="">---Select mode---</option>            
+            <option value="mpesa" id="mpesa">💳 Mpesa</option>
+            <option value="card" id="card">🏦 Bank Account</option>
+            <option value=""></option>
+                     
+        </select>
+         <p class="button">
+                <button id="next">Next</button>
+         </p>
+        <div id="payment">
+            <!--mode of payment form will be here-->
+        </div>
+        <div id="payment1">
+            <!--mode of payment form will be here-->
+            
+        </div>   
+           
+    </form>
+
+    <script>
+         const next=document.getElementById("next").addEventListener("click",(e)=>{
+            e.preventDefault();
+            // this program codes were written by Outcast DHO '''''' Outcast @2025
+            const payment=document.getElementById("payment");
+            const mode=document.getElementById("mode").value;  
+            if(mode==="mpesa"){
+               window.location.href="MPESA.HTML";
+               
+        }
+        else if(mode=="card"){
+            window.location.href="BANK.HTML";
+           
+        }else {
+            alert("You have not selected mode to deposit.");
+        }
+
+    });
+
+    
+const back=document.getElementById('dark');
+            let title=document.getElementById("dark");
+            back.addEventListener("click",()=>{
+                background=document.body.style.background;
+
+                if(background==='white'){
+                    document.body.style.background="#161616";
+                    title.innerText="🌓 Dark";
+                    title.style.background="grey";
+                }
+                else{
+                   document.body.style.background=" white";
+                   title.innerText="🔆 Light";
+                   title.style.background="white";
+                  // this program codes were written by Outcast DHO '''''' Outcast @2025                  
+                }
+            });
+           function bag(){
+            document.body.style.background="white";
+        }
+        window.onload=bag(); 
+    </script>
+</body>
+</html>

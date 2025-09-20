@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bank deposit</title>
+    <style>
+        body{
+            display: flex;
+            flex-direction: column;
+            margin: 0;
+            justify-content: center;
+            align-items: center;
+        }
+        form{
+          box-shadow: 0 0 25px rgb(209, 208, 208);  
+          border-radius: 10px;
+             padding: 2%;
+             align-items: center;
+             text-align: center;
+            width: 30%; 
+            height: auto;
+            margin-top: 5%;
+        }
+        #dark{
+            margin-left: 85%;
+            margin-top: 0;
+        }
+        #dark{
+            border-radius: 10px;
+            height: 25px;
+            border: 0;
+            box-shadow: 0 2px 5px;
+        }
+        #dark:hover{
+            padding: 5pxs;
+            transition: .5s ease-in-out;
+            
+        }
+        header{
+            background: aliceblue;
+            width: 30%;
+            box-shadow: 0 2px 3px;
+            border-bottom-left-radius: 5px;
+            border-bottom-right-radius: 5px;
+            height: 3%;
+            padding: 5px;
+        }
+        form:hover{
+            box-shadow: 0 0 25px blue;
+            transition: .5s ease-in-out;
+        }
+        nav{
+            background-color: white;
+            align-items: center;
+            text-align: center;
+            width: 60%;
+            margin-left: 15%;
+            box-shadow: 0 2px 10px;
+            padding: 10px;
+            height: auto;
+            border-radius: 10px;
+        }
+        nav a{
+            margin-left: 1%;
+            text-decoration: none;
+            font-weight: bold;
+            color: black;
+        }
+        nav a:hover{
+            font-size: large;
+            border-block-end: 2px solid black;
+            transition: .3s ease-in-out;
+        }
+        fieldset{
+            border-radius: 10px;
+            width: auto;
+            font-weight: bold;
+            color: #02fe02;
+        }
+        sup{
+            color: red;
+            font-weight: bold;
+            font-size: large;
+        }
+        input{
+            width: 100%;
+            border-radius: 5px;
+            height: 30px;
+            border: 0;
+            background-color: aliceblue;
+            font-size: large;
+            font-family: 'Times New Roman', Times, serif;
+            padding-left: 10px;
+        }
+        button a{
+            color: black;
+            text-decoration: none;
+        }
+        button{
+            border-radius: 10px;
+            border: 0;
+            padding: 5px;
+            box-shadow: 0 2px 5px;
+            margin-top: 5%;
+        }
+        button:hover{
+            padding: 6px;
+            transition: .3s ease-in-out;
+            box-shadow: 0 2px 5px blue;
+            background-color: #02fe02;
+        }
+        h2{
+            color: goldenrod;
+            text-shadow: 1.5px 1px 1px orange;
+        }
+        #back{
+            background: #494949;
+            margin-right: 5%;
+        }
+        #back:hover{
+            background-color: maroon;
+            transition: .5s ease-in-out;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html">🏠Home</a>
+            <a href="ACCOUNT.HTML">🧾Account</a>
+            <a href="CART.HTML">🛒Cart</a>
+        </nav>
+        <button id="dark">🔆Light</button>
+    </header>
+    <form name="pay" id="pay">
+                <h2>BANK DEPOSIT</h2>
+                <hr width="100% height="5" color="black">                
+                <fieldset>
+                <legend>AMOUNT<small>(ksh)</small> </legend><input id="am" type="text" required/><br>
+                </fieldset>
+                <fieldset>
+                <legend>ACCOUNT NUMBER<sup>*</sup> </legend><input id="ac" type="text"required maxlength="16" minlength="12" autocomplete="account-number" /><br>
+                </fieldset>
+                <fieldset>
+                <legend>PIN<sup>*</sup> </legend><input id="pin" type="password" maxlength="4" minlenght="4"  autocomplete="current-password" required/><br>
+                </fieldset>
+                <button id="back"><a href="DEPOSIT.HTML">Back</a></button>
+                <button id="submit">DEPOSIT</button>
+                
+                </form>
+
+    <script>
+        document.getElementById('submit').addEventListener("click",(e)=>{
+            e.preventDefault();
+            const amount=document.getElementById("am").value.trim();
+             const account=document.getElementById("ac").value.trim();
+              const pin=document.getElementById("pin").value.trim();
+            if(amount && account && pin){
+            // this program codes were written by Outcast DHO '''''' Outcast @2025
+            let con=confirm("Confirm Deposit of ksh"+amount+ " to your OPG CUSTOMER account.");
+            if(con){
+                window.location.href='ACCOUNT.HTML ';
+            }
+            else{
+                alert("You have succesfuly cancelled transaction.");
+            }
+        }
+        else{
+            alert("Please fill in all the required fields.");
+        }//localStorage.setItem("balance",JSON.stringify(Number(amount)));
+        localStorage.setItem("amount",amount);  
+    } 
+            
+       
+           );
+            let title=document.getElementById("dark");
+            document.getElementById("dark").addEventListener("click",()=>{
+                background=document.body.style.background;
+
+                if(background==='white'){
+                    document.body.style.background="#161616";
+                    title.innerText="🌓Dark";
+                    title.style.background="grey";
+                }
+                else{
+                   document.body.style.background=" white";
+                   title.innerText="🔆Light";
+                   title.style.background="white";
+                                    
+                }
+            });
+// this program codes was written by Outcast DHO '''''' Outcast @2025
+           function bag(){
+            document.body.style.background="white";
+        }
+        window.onload=bag();
+    </script>
+</body>
+</html>

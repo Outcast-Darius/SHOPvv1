@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>create account</title>
+    <style>
+        body{
+            background: #161616;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            margin: 0px 10px;
+            padding-bottom: 20px;
+            margin-bottom: 10px;
+        }
+        form{
+            margin-left: 30%;
+            box-sizing: border-box;
+            box-shadow: 0 0 20px rgb(218, 216, 216);
+            height: auto;
+            width: 600px;
+            color: white;
+            background: transparent;
+            border-radius: 10px;
+            padding: 15px 20px;
+            margin-top: 40px;
+            margin-bottom: 70px;
+        }
+        form:hover{
+            box-shadow: 0 0 20px blue;
+            transition: .3s ease-in-out;
+            
+        }
+        fieldset{
+            border-radius: 5px;
+            margin-bottom: 5px;
+            color: rgb(36, 5, 5);
+            text-shadow: 0 2px 10px white;
+            font-size: 1.2em;
+            border-width: 1.5px solid black;
+            border-color: black;
+            border: 0;
+        }
+        #main{
+            border: 0;
+            box-shadow: 0 2px 5px rgb(155, 155, 155);
+            border-radius: 10px;
+            margin: 5px 10px;
+        }
+        input{
+            width: 90%;
+            height: 40%;
+            padding-left: auto;
+            background-color: rgb(238, 243, 243);
+            font-size: 1.0em;
+            text-align: center;
+            border: 0;
+            font-weight: normal;
+            font-family: 'Times New Roman', Times, serif;
+            border-radius: 5px;
+        }
+        sup{
+            color: red;
+        }
+        h1{
+            margin-left: 25%;
+            color: rgb(218, 66, 11);
+            text-shadow: 0 2px 5px white;
+        }
+        h2{
+            margin-top: 0;
+            margin-left: 40%;
+            color: orangered;
+            font-size: 2.0em;
+            text-shadow: 0 3px 5px black;
+        }
+        header{
+            background-color: azure;
+            box-shadow: 0 5px 10px;
+            border-radius: 5px;
+            padding-top: 5px;
+            border: 0;
+            height: 110px;
+            padding-bottom: 27px;
+        }
+        #cancel{
+            border-radius: 8px;
+            background-color: rgb(145, 143, 143);
+            margin-top: 5px;
+            margin-bottom: 15px;
+            height: 25px;
+        }
+        #cancel:hover{
+            background-color: rgb(129, 32, 32);
+            border: 0;
+            padding: 5px 10px; 
+            color: white;
+            box-shadow: 0 5px 5px;
+        }
+        #create{
+            border-radius: 8px;
+            margin-top: 15px;
+            background-color: rgb(28, 95, 28);
+            height: 25px;
+        }
+        #create:hover{
+            background-color: green;
+            color: white;
+            box-shadow: 0 5px 5px;
+            border: 0;
+            padding: 5px 10px;
+        }
+        #mode{
+            margin-left: 90%;
+            position: static;
+            margin-bottom: 10px;
+        }
+        .mode{
+            height: 25px;
+            border: 0;
+            box-shadow: 0 2px 10px;
+            border-radius: 10px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .mode:nth-child(2):hover{
+            background: rgb(10, 10, 10);
+            color: white;
+            box-shadow: 0 3px 5px;
+            padding: 5px 10px;
+        }
+        .mode:nth-child(1):hover{
+            padding: 5px 10px;
+            box-shadow: 0 5px 5px;
+        }
+        a{
+            text-decoration: none;
+            color: black;
+            font-weight: bold;
+        }
+        
+    </style>
+</head>
+<body>
+    <header>
+            <H2>OPG SUPERMARKET</H2>
+            <nav>
+                
+        </nav>
+        <p id="mode">
+            <!--<button class="mode" id="white" onclick="white()">Light</button>-->
+            <button class="mode" id="dark" onclick="dark()">🔆 Light</button>
+        </p>
+    </header>
+    <form name="account" action="">
+        <h1>CREATE OPG PIN</h1>
+        <FIeldset id="main">
+             <fieldset>
+            <legend>CREATE PIN<sup>*</sup></legend>
+            <INPUT TYPE="PASSWORD" minlength="4" id="pin" name="pin" maxlength="4" placeholder="OPG ACCOUNT PIN" pattern="\d"/>
+        </fieldset>
+        <fieldset>
+            <legend>RE-ENTER PIN<sup>*</sup></legend>
+            <INPUT TYPE="PASSWORD" minlength="4" id="pin1" name="pin1" maxlength="4" placeholder="OPG ACCOUNT PIN" pattern="\d"/>
+        </fieldset>
+        
+        </FIeldset>
+ <button id="create" >Next</button><br>
+ <button id="cancel"><a href="index.html">Cancel</a></button>
+    </form>
+    <script>
+        const verify=document.getElementById("create");
+       // this program codes were written by Outcast DHO '''''' Outcast @2025
+
+        verify.addEventListener("click",(e)=>{
+            e.preventDefault();
+
+            const pin=document.getElementById("pin").value.trim();
+            const pin1=document.getElementById("pin1").value.trim();
+
+            if(pin && pin1 ){
+
+                alert("You will receive a 6 digit verification code to verify your detail registration, use it to fill the next window! ");
+                window.location.href="VERIFICATION.HTML";
+            }
+            else{
+
+               if( pin && !(pin1)){
+                alert('Please re-enter your pin.');
+               }
+               else if( pin1 && !(pin)){
+                alert('Please fill in the first field.');
+               }
+               else{
+                alert('Please fill fields with *');
+               }            
+            }// this program codes were written by Outcast DHO '''''' Outcast @2025
+            localStorage.setItem("pin",JSON.stringify(Number(pin)));
+        });
+        
+       
+        function dark(){
+            const dark=document.getElementById("dark");
+            let title=document.getElementById("dark");
+            dark.addEventListener("click",function(dark){
+                let background=document.body.style.background;
+                if(background==="white"){
+                    document.body.style.background="#161616";
+                    title.innerText="🌓 Dark";
+                    title.style.background="grey";
+                }
+                else{
+                    document.body.style.background="white";
+                    title.innerText="🔆 Light";
+                    title.style.background="white";
+                }
+            });
+        }// this program codes were written by Outcast DHO '''''' Outcast @2025
+        function modes(){
+            document.body.style.background="white";
+        }
+    
+        window.onload=modes();
+    </script>
+</body>
+</html>

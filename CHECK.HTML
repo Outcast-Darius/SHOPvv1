@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>check out </title>
+    <meta http-equiv="refresh" content="10000">
+    <style>
+        body{
+            height: 100vh;
+            margin: 0;
+            background-color: #141414;
+            justify-content: center;
+            align-items: center;
+            align-content: center;
+        }
+        .check{
+            height: 100vh;
+            margin: 0;
+            background-color: transparent;
+            padding: 0px 30px;
+            justify-content: center;
+            align-items: center;
+            align-content: center;
+           
+        }
+        form{
+            box-sizing: border-box;
+            box-shadow: 0 0 30px rgb(175, 174, 174);
+            padding: 20px 25px;
+            border-radius: 10px;
+            color: white;
+            align-content: center;
+            align-items: center;
+            align-self: center;
+            width: 30%;
+            margin-left: 38%;
+            margin-top: 10%;
+            margin-bottom: 5%;
+
+
+        }
+        form:hover{
+            box-shadow: 0 0 30px blue;
+            transition: .5s ease-in-out;
+        }
+        hr{
+            width: 100%;
+        }
+        nav{
+            background-color: white;
+            margin: 10px 40px;
+            height: 35px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px;
+            padding-left: 10px;
+            padding-top: 15px;
+            width: 900px;
+            margin-left: 200px;
+            margin-bottom: -40px;
+        }
+        nav a{
+            text-decoration: none;
+            color: black;
+            font-size: 1.1em;
+        }
+        nav a:nth-child(3){
+            margin-left: 200px;
+            margin-right: 100px;
+        }
+        nav a:hover{
+            border-block-end: 3px solid black;
+            font-weight: bold;
+            transition: .3s ease-in-out;
+        }
+        nav a:nth-child(2){
+            margin-left: 200px;
+        }
+        nav a:nth-child(1){
+            margin-left: 100px;
+        }
+        nav:hover{
+            box-shadow: 0 5px 10px rgb(55, 143, 184);
+            
+        }
+        input{
+            width: 100%;
+            height: 30px;
+            margin-bottom: 8px;
+            border-radius: 5px;
+            color: black;
+            font-weight: bold;
+            font-family: 'Times New Roman', Times, serif;
+            background: #eef0f1;
+        }
+        select{
+            width: 60%;
+            height: 25px;
+            border-radius: 5px;
+            padding-left: 5%;
+        }
+        fieldset{
+            margin-bottom: 15px;
+            border: 0;
+        }
+        legend{
+            color: black;
+            font-weight: bold;
+            text-shadow: 1px 1px 5px white;
+
+        }
+        sup{
+            color: red;
+            font-weight: 700;
+            font-family: 'Times New Roman', Times, serif;
+        }
+        
+        button{
+            height: 30px;
+            border-radius: 10px;
+            background-color: lightskyblue;
+            padding: 2px 10px;
+            font-weight: bold;
+            border: 0;
+            margin-bottom: 30px;
+        }
+        button:hover{
+            background-color: lightseagreen;
+            padding: 5px 15px;
+            height: 35px;
+            transition: .4s;
+            margin-left: 10px;
+            box-shadow: 0 0 10px rgb(148, 221, 74);
+            border: 0;
+        }
+        h1{
+            color: orangered;
+            margin-left: 20%;
+        }
+        label{
+            color: rgb(93, 219, 114);
+            font-size: 1.1em;
+        }
+        #mode{
+            margin-left: 90%;          
+        }
+        .mode{
+            background-color: rgb(100, 100, 100);
+            margin-bottom: 0;
+        }
+        .mode:nth-child(1){
+            background-color: whitesmoke;
+        }
+        #dark{
+            padding: 1px 10px;
+            box-shadow: 0 2px 10px ;
+            margin: 0;
+            border-radius: 12px;
+        }
+        .mode:nth-child(2):hover{
+            background-color: #141414;
+            color: white;
+            margin-bottom: 0;
+            padding: 2px 10px;
+        }
+        header{
+            height: 100px;
+            padding-top: 5px;
+            background-color: azure;
+            width: 100%;
+            position: fixed;
+            padding-bottom: 15px;
+            box-shadow: 0 5px 10px;
+        }
+        #log{
+            margin-left: 85%;
+            height: 30px;
+            border-radius: 10px;
+            background-color: rgb(194, 191, 191);
+            padding: auto;
+            border: 0;
+            margin-top: 0;
+            width: 75px;
+        }
+        #log:hover{
+            background-color: rgb(4, 243, 75);
+            padding: 5px ;
+            box-shadow: 0 5px 10px;
+            border: 0;
+            transition: .3s ease-in-out;
+        }
+        .logging{
+            margin-top: 0;
+             margin-left: 85%;
+             width: 40px;
+             height: 40px;
+             overflow: hidden;
+             border-radius: 50%;
+             box-shadow: 0 0 10px #02f002;
+             margin-bottom: 0;
+    }
+    .logging img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      
+    }
+     #log a{
+            color: black;
+            text-decoration: none;
+    }
+    .modal {
+         display:none ;
+         position: fixed;
+         top: 0; left: 0; width: 100%; height: 100%;
+         background-color: rgba(0,0,0,0.88);
+        z-index: 9999;
+    }
+   .modal-content {
+        background: white;
+        padding: 20px;
+        margin: 20% auto;
+        width: 250px;
+        text-align: center;
+        border-radius: 8px;
+        box-shadow: 0 0 10px #0003;
+  }
+  #pinInput {
+        font-size: 18px;
+        width: 150px;
+        padding: 8px;
+        margin: 15px 0;
+        letter-spacing: 10px;
+        text-align: center;
+     }
+    #pinForm{
+         margin-left: 0;
+        margin-top: 0;
+        width: 100%;
+        height: auto;
+        color: black;
+    }
+
+    #desc{
+        text-shadow: 1px 1px 1px black;
+    }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html">🏠Home</a>
+            <a href="PRODUCT.HTML">🧩Products</a>
+            <a href="CART.HTML">🛒 Cart</a>
+        </nav>
+        <div class="logging" id="logging">
+  <a href="ACCOUNT.HTML"><img src="Image5.jpg" alt="profile picture" title="OPG USER ACCOUNT"></a>
+</div>
+<button id="log"><a href="PROFILE.HTML">Sign In</a></button>
+        <p id="mode">
+        <!--<BUTTON class="mode" id="flip" onclick="bg()">Light</BUTTON>-->
+        <BUTTON class="mode" id="dark" onclick="bgy()">🔆 Light</BUTTON>
+        <p>
+    </header>
+    <section class="check">
+        <form action="" id="check-out">
+            <h1>PLACE YOUR ORDER</h1>
+            <P id="desc">Fill in your details and confirm to place order.</P>
+            <hr color="black">
+            <fieldset >
+                <legend>YOUR NAME <sup>*</sup></legend>
+                <Input type="text" id="name" name="name" placeholder="FULL NAME" title="Name of the person who is going to receive the order" /><br>
+                <legend>EMAIL ADDRESS<sup>*</sup></legend>
+                <Input type="EMAIL" id="email" name="email" placeholder="EMAIL ADDRESS" /><br>
+                <legend>PHONE NUMBER<sup>*</sup></legend>
+                <Input type="tel" id="phone" name="phone" placeholder="PHONE NUMBER" /> <br>
+                <legend>YOUR LOCATION<sup>*</sup></legend>
+                <Input type="address" id="location" name="location" placeholder="LOCATION" /><BR>
+                    <legend></legend>
+                <label for="payment">Mode of Payment:</label>
+                <select name="mode" id="payment" >
+                    <option >---select payment mode-----------------------------------------</option>
+                    <option id="mpesa" value="mpesa">💸MPESA</option>
+                    <option id="credit" value="credit">💳Credit/Debit Card</option>
+                    <option id="balance" value="balance">🧾OPG Balance</option>
+                    <option id="cash" value="cash">💵Cash on Delivery</option>
+                    <option value=""></option>
+                </select>
+            </fieldset>
+            <button id="confirm" type="submit">CONFIRM ORDER</button>
+        </form>
+
+         <div id="pinModal" class="modal">
+  <div class="modal-content">
+    <form name="pinForm" id="pinForm">
+    <p>Enter your OPG PIN</p>
+    <input type="password" id="pinInput" maxlength="4" autocomplete="pin" />
+    <br />
+    <button id="submitBtn" title="pres 'ESC button' to exit this window">OK</button>
+    </form>
+  </div>
+</div>
+
+    </section>
+    <script>
+        
+        
+        
+    document.getElementById('check-out').addEventListener("submit",function(e){
+            e.preventDefault();
+
+            const name=document.getElementById('name').value.trim();
+            const email=document.getElementById('email').value.trim();
+            const phone=document.getElementById('phone').value.trim();
+            const location=document.getElementById('location').value.trim();
+            let payment=document.getElementById('payment').value;
+            const total=localStorage.getItem("cartTotal");
+            const logging=localStorage.getItem("logging");
+            localStorage.setItem("name", JSON.stringify(name));
+            const names=localStorage.getItem("name");
+
+
+            if (name && email && phone && location && payment){
+                                
+                                
+                if(payment==="mpesa"){
+                    let con=confirm('Are you sure you want to submit this order?');                    
+                  
+                    if(con){
+                        let conn=confirm("Confirm deduction of ksh "+ total +" from your mpesa account.");
+                        if(conn){
+                        let pro=prompt('Enter your MPESA PIN :');
+                        if(pro){
+                    alert('Order placed succesfully! \n Thank you ' +names+ ' for shopping with us.\n \n OPG SUPERMARKET,,, SAVE FOR LIFE.');
+                    localStorage.removeItem('cart');
+                    window.location.href="index.html";
+                        }
+                        else{
+                            alert("PIN entry succesfully canceled.\n Your order has not been placed.");
+                        }
+                        }
+                        else{
+                            alert("Transaction canceled.");
+                        }
+
+
+                    }
+                    else{
+                        alert("Order submission canceled.");
+                    }
+
+                }
+                else if(payment==="cash"){
+                   let con= confirm('Are you sure you want to submit this order?');
+                   if(con){
+                    alert('Ensure you give ksh '+total+ ' cash to the delivery guy');
+                    
+                alert('Order placed succesfully! \n Thank you ' +names+' for shopping with us.\n \n OPG SUPERMARKET,,, SAVE FOR LIFE.');
+                localStorage.removeItem('cart');
+                window.location.href="index.html"; 
+                   }
+                   else{
+                    alert("Order submission canceled.");
+                   }
+                }
+                else if(payment==="credit"){
+                    let con=confirm('Are you sure you want to submit this order?');
+                    if(con){
+                    alert('Remember to provide a working credit/debit to pay ksh '+total+'.');
+                alert('Order placed succesfully! \n Thank you ' +names+' for shopping with us.\n \n OPG SUPERMARKET,,, SAVE FOR LIFE.');
+                localStorage.removeItem('cart');
+                window.location.href="index.html"; 
+                }
+                else{
+                    alert("Order submission canceled.");
+                }
+                }
+                else if(payment==="balance"){             
+             
+                    const total=localStorage.getItem("cartTotal");
+                      // this program codes were written by Outcast DHO '''''' Outcast @2025   
+                    const balance=localStorage.getItem("balance");              
+                 if(Number(balance)>Number(total)){                          
+                         pinwindow();                                       
+                    
+                   }
+                   else{
+                    alert("You have insufficient funds in your account for this transaction .\n Please top up your account .");
+                   }
+                        
+                }
+                
+                else{
+                    alert("You have not selected mode of payment."); 
+                }
+            }
+            else{
+                alert('Please fill in all the required fields.');
+            }
+        });  
+        
+        function pinwindow(){
+                        const submitBtn = document.getElementById("submitBtn");
+                        const Modal = document.querySelector(".modal");
+                        
+                        const pinModal=document.getElementById("pinModal");
+                        Modal.style.display="block";
+
+                        submitBtn.addEventListener("click",(e)=>{
+                            e.preventDefault();
+                            const pinInput=document.getElementById("pinInput").value.trim();
+                            const pin=localStorage.getItem("pin");
+                            const total=localStorage.getItem("cartTotal");
+                           const balance=localStorage.getItem("balance");
+                            if(pinInput===pin){                                
+                                 let Bal=0;             
+                     
+                                 Bal= Number(balance-total);
+                                 localStorage.setItem("balance",Bal);
+                                 localStorage.removeItem('cart'); 
+                                window.location.href="index.html";
+
+                                alert("You have succesfully transact ksh "+total +" from your OPG ACCOUNT to place your order.");
+                                alert('Order placed succesfully! \n Thank you ' +names+' for shopping with us.\n \n OPG SUPERMARKET,,, SAVE FOR LIFE.');
+                                Modal.style.display="none";                                
+                               
+
+                            }
+                            else{
+                                alert("Your PIN does not match.\n Please re-enter correct PIN.");
+                                Modal.style.display="block";
+                            }
+                        });
+                    }
+        
+        function bgy(){
+            const back=document.getElementById('dark');
+
+            back.addEventListener("click",()=>{
+                let title=document.getElementById("dark");
+                background=document.body.style.background;
+                let det=document.getElementById("det"); 
+                if(background==='white'){
+                    document.body.style.background="#161616";
+                    title.innerText="🌓 Dark";
+                    title.style.background="grey";
+                    det.style.color="black";
+                }
+                else{
+                   document.body.style.background="white";
+                   title.innerText="🔆 Light";
+                   title.style.background="white";
+                   det.style.color="white";
+                   // this program codes were written by Outcast DHO '''''' Outcast @2025                 
+                }
+            });
+        }
+        function bag(){
+            document.body.style.background="white";
+        }
+        window.onload=bag();
+         document.addEventListener('DOMContentLoaded', () => {
+    const logg=document.getElementById("logging");
+    let sign=JSON.parse(localStorage.getItem("logging"));
+    const but=document.getElementById("log");
+      if(sign){
+        logg.style.display="block";
+        but.style.display="none";
+      }
+      else{
+        logg.style.display="none";
+        but.style.display="block";
+      }
+// this program codes were written by Outcast DHO '''''' Outcast @2025
+    });  
+
+
+    
+    </script>
+</body>
+</html>

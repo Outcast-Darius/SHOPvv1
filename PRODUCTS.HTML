@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>shopping items</title>
+    <meta http-equiv="refresh" content="1000">
+    <style>
+        body{
+            font-family: 'Times New Roman', Times, serif;
+            background-color: rgb(15, 15, 15);
+
+            margin: 0;
+            padding: 20px;
+            padding-bottom: 20px;
+            padding-top: 1px;
+        }
+        .title{
+            margin-top: 105px;
+            text-align: center;
+            margin-bottom: 30px;
+            color: #ff6f00;
+            text-shadow: 0 2px 10px black;
+            
+        }
+        nav{
+            background-color: white;
+            height: 35px;
+            margin-left: 25%;
+            width: 700px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px;
+            padding-top: 10px;
+            position: fixed;
+            margin-top: 0;
+        }
+        nav a{
+            margin-left: 200px;
+            color: rgb(1, 1, 59);
+            font-size: 1.2em;
+        }
+        nav a:hover{
+            border-block-end: 2px solid black;
+        }
+        label{
+            color: rgb(134, 3, 3);
+            text-shadow: 1px 2px 10px rgb(241, 239, 239);
+            font-size: 1.3em;
+        }
+        select{
+            width: 400px;
+            height: 25px;
+            padding: 2px 10px;
+            border-radius: 3px;
+            transition: .5s;
+        }
+        .filter-container{
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .card-container{
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+        .log-container{
+            display:flex;
+            flex-wrap: wrap;
+           margin-left: 85%;
+           border: 1.5px solid green;
+           background-color: #52d846;
+           border-radius: 50%;
+           height: 40px;
+           width: 40px;
+           position: fixed;
+           margin-top: 60px;
+        }
+        .pic{
+            width: 40px;
+            object-fit: cover;
+            height: 40px;
+            overflow: hidden;
+            border-radius: 50%;
+            background-color: #f73505;
+        }
+        .pic img{
+            width: 40px;
+            border-radius: 50%;
+            height: 40px;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+        .butt{
+            width: 50px;
+            background: #52d846;
+            height: 30px;
+        }
+        .card{
+            background: #fff;
+            width: 250px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px black;
+            padding: 15px;
+            text-align: center;
+        }
+        .card:hover{
+            width: 260px;
+            transition: .3s;
+            box-shadow: 0 10px 10px blue;
+        }
+        .card img{
+            width: 210px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 6px;
+            border-block-end: 4px solid rgb(250, 59, 1);
+        }
+        .card h2{
+            font-size: 1.2em;
+            margin: 10px 0;
+        }
+        .card .Price{
+            font-weight: bold;
+            margin: 10px;
+            color: green;
+        }
+        .card button{
+            background: #ff6f00;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .card button:hover{
+            background: #e65c00;
+            padding: 12px 20px;
+            transition: .5s ease;
+        }
+        .btn{
+            background: rgb(247, 120, 2);
+           margin-right:1100px;
+           border-radius: 5px;
+           height: 30px;
+        }
+        a{
+            text-decoration: none;
+            font-weight: bold;
+            color: black;
+        }
+        button:hover{
+            background-color: white;
+            padding: 2px 10px;
+            box-shadow:  0 0 15px lightseagreen;
+            transition: .3s ease-in-out;
+        }
+        .cat{
+            background: #fff;
+            width: 50px;
+            height: 30px;
+            border-radius: 10px;
+            margin-left: 1200px;
+            border: 0;
+        }
+        .cat:hover{
+            padding: 5px 20px;
+            width: 70px;
+            background-color: #ec701d;
+            margin-bottom: 20px;
+            transition: .2s;
+        }
+        #mode{
+            margin-left: 90%;
+            position: fixed;
+        }
+        #mode button{
+            border-radius: 5px;
+            height: 25px;
+        }
+        .mode:nth-child(2):hover{
+            background-color: rgb(27, 27, 27);
+            color: white;
+            padding: 2px 8px;
+            box-shadow: 0 0 10px;
+        }
+        .mode:nth-child(1):hover{
+            padding: 4px 8px;
+            box-shadow: 0 3px 5px rgb(4, 187, 243);
+        }
+        
+        .pic #login{
+            width: 50px;
+            border-radius: 10px;
+            height: 30px;
+            background-color: #52d846;
+            margin-left: 80%;
+        }
+        header{
+            background: rgb(231, 228, 228);
+            width: 100%;
+            height: 130px;
+            margin-top: 0px;
+            border-radius: 5px;
+            padding-top: 0;
+            position: fixed;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 10px;
+            margin-left: 0px;
+        }
+        h1{
+            margin-left: 40%;
+            color: orangered;
+            text-shadow: 0 2px 10px black;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1 >OPG SUPERMARKET </h1>
+        <nav>
+            <a href="HOME.HTML">Home</a>
+            <a href="CART.HTML">Cart</a>
+        </nav>
+        
+        <p id="mode">
+       <!--<BUTTON class="mode" id="flip" onclick="bg()">Light</BUTTON> // this program codes were written by Outcast DHO '''''' Outcast @2025 -->
+        <BUTTON class="mode" id="dark" onclick="bgy()">Light</BUTTON>
+        </p>
+    </header>
+    <div class="log-container" id="log">
+
+    </div>
+    
+    <h1 class="title">OPG SUPERMARKET </h1>
+    <div class="filter-container">
+       
+        <label for="categoryFilter">Category:</label>
+        <select name="category" id="categoryFilter">
+            <option >-                              Filter                            -</option>
+            <option value="all">All</option>
+            <option value="grains">Grains</option>
+            <option value="dairy">Dairy</option>
+            <option value="bevereges">Bevereges</option>
+            <option value="electronics">Electronics</option>
+            <option value="art">Art and design</option>
+            <option value="clothing">Clothing</option>
+            <option value="spice">Spices</option>
+            <option value="cosmetics">Cosmetics</option>
+            <option value="kitchen">kitchen</option>
+        </select>
+        
+    </div>
+    <div class="card-container" id="productContainer">
+        <!--Products will be displayed here  // this program codes were written by Outcast DHO '''''' Outcast @2025  -->
+    </div>
+    
+    <script>
+        const products=[
+        {
+            id:"1",
+            name:"premium Mwea Rice",
+            Description:"5kg pack-soft and fluffy",
+            Price:750,
+            image:"Image1.jpg",
+            category:"grains"
+        },
+        {
+            id:"2",
+            name:"Pishori Rice",
+            Description:"5kg pack-soft and fluffy",
+            Price:800,
+            image:"Image13.jpg",
+            category:"grains"
+        },
+        {
+            id:"3",
+            name:"Delamere Premium Yoghurt",
+            Description:"400g with real wild berries",
+            Price:150,
+            image:"Image17.jpg",
+            category:"Dairy"
+        },
+        {
+            id:"4",
+            name:"Teepee shoe brush",
+            Description:"hard with wooden handle",
+            Price:50,
+            image:"Image18.jpg",
+            category:"clothing"
+        },
+        {
+            id:"5",
+            name:"Bright Up toothpaste",
+            Description:"150g Fresh mint",
+            Price:800,
+            image:"Image19.jpg",
+            category:"Health"
+        },
+        {
+            id:"6",
+            name:"ARIMIS",
+            Description:"50ml Milking Jelly",
+            Price:40,
+            image:"Image20.jpg",
+            category:"cosmetics"
+        },
+        {
+            id:"7",
+            name:"VASELINE BLUESEAL",
+            Description:"200ml Perfumed Petroleum Jelly for MEN",
+            Price:150,
+            image:"Image21.jpg",
+            category:"cosmetics"
+        },
+        {
+            id:"8",
+            name:"Maize Flour",
+            Description:"2kg Unga wa Dola",
+            Price:210,
+            image:"Image2.jpg",
+            category:"grains"
+        },
+        {
+            id:"9",
+            name:"KIFARU",
+            Description:"Quality wooden Matches.60 sticks per box",
+            Price:5,
+            image:"Image22.jpg",
+            category:"Kitchens"
+        },
+        {
+            id:"10",
+            name:"fresh fri",
+            Description:"5L Premium Fortified Vegetable Cooking Oil.",
+            Price:1500,
+            image:"Image23.jpg",
+            category:"Spices"
+        },
+        {
+            id:"11",
+            name:"Fresh Tuzo milk",
+            Description:"500ML whole milk",
+            Price:70,
+            image:"Image3.jpg",
+            category:"dairy"
+        },
+        {
+            id:"12",
+            name:"Mayonnaise Lyons",
+            Description:"400g Made from selected Ingredients",
+            Price:250,
+            image:"Image24.jpg",
+            category:"spices"
+        },
+        {
+            id:"13",
+            name:"Blue Band",
+            Description:"1Kg ORIGINAL MEDIUM FAT SPREAD",
+            Price:500,
+            image:"Image25.jpg",
+            category:"spices"
+        },
+        {
+            id:"14",
+            name:"KETEPA PRIDE black tea",
+            Description:"2kg A Quality Product From KETEPA",
+            Price:400,
+            image:"Image26.jpg",
+            category:"spices"
+        },
+        {
+            id:"15",
+            name:"CERAMIC PLATES AND CUP",
+            Description:"High quality Ceramic Utensils",
+            Price:100,
+            image:"Image27.jpg",
+            category:"kitchen"
+        },
+        {
+            id:"16",
+            name:"Naivas Drinking water",
+            Description:"18L Mineral water ",
+            Price:300,
+            image:"Image28.jpg",
+            category:"kitchens"
+        },
+        {
+            id:"17",
+            name:"Orange Juice",
+            Description:"1L Freshly squeezed",
+            Price:150,
+            image:"Image4.jpg",
+            category:"beverages"
+        },
+        {
+            id:"18",
+            name:"Mount Kenya Whole milk",
+            Description:"500ML whole milk",
+            Price:75,
+            image:"Image15.jpg",
+            category:"dairy"
+        },
+        {
+            id:"19",
+            name:"Samsung A05",
+            Description:"Smart fast 5G speed",
+            Price:21000,
+            image:"Image10.jpg",
+            category:"electronics"
+        },
+        {
+            id:"20",
+            name:"Sunset Portrait",
+            Description:"Beautiful oil portrait of sunset by Leornado Da Vinci",
+            Price:25000,
+            image:"Image6.jpg",
+            category:"Art"
+        },
+        {
+            id:"21",
+            name:"HP LAPTOP",
+            Description:"1TB SSD 16GB RAM Icore8, 3.24GHz",
+            Price:51000,
+            image:"Image7.jpg",
+            category:"electronics"
+            
+        },
+        {
+            id:"22",
+            name:"PREMIER WOOFER",
+            Description:"Bluetooth,wireless remote control,AUX/USB/SD",
+            Price:10000,
+            image:"Image8.jpg",
+            category:"electronics"
+        },
+        {
+            id:"23",
+            name:"AJAB BAKING FLOUR",
+            Description:"Multi-purpose baking floor 2KG",
+            Price:200,
+            image:"Image9.jpg",
+            category:"Grains"
+        },
+        {
+            id:"24",
+            name:"MONSTER",
+            Description:"700ML Soft Energy Drink",
+            Price:300,
+            image:"Image5.jpg",
+            category:"Bevereges"
+        },
+        {
+            id:"25",
+            name:"Probiotic Youghurt",
+            Description:"200ML,Improves Digestion ",
+            Price:170,
+            image:"Image16.jpg",
+            category:"dairy"
+        },
+        {
+            id:"26",
+            name:"RED BULL",
+            Description:"700ML, Gives you Wings",
+            Price:300,
+            image:"Image11.jpg",
+            category:"Bevereges"
+        },
+        {
+            id:"27",
+            name:"AIR MAX 1",
+            Description:"Fashion and Quality shoe Design. All sizes",
+            Price:3500,
+            image:"Image12.jpg",
+            category:"Clothings"
+        },
+        {
+            id:"28",
+            name:"HOODY",
+            Description:"Fashion, Warm cotton hoodies. All sizes and colors",
+            Price:1500,
+            image:"Image14.jpg",
+            category:"Clothings"
+        }
+        ];
+        const productContainer=document.getElementById('productContainer');
+        const categoryFilter=document.getElementById('categoryFilter');
+
+        let cart=[];
+        function displayProducts(filterdProducts){
+            productContainer.innerHTML='';
+            filterdProducts.forEach(product=>{
+                const card=document.createElement('div');
+                card.classList.add('card');
+
+            card.innerHTML=`<img src="${product.image}" alt="${product.name}">
+            <h2>${product.name}</h2>
+            <p>${product.Description}</p>
+            <p class="Price">Ksh ${product.Price}</p>
+            <button (${product.name},${product.Price} id="add">Add to Cart</button>
+            `;
+            productContainer.appendChild(card);
+            });
+        }
+
+        displayProducts(products);
+
+        categoryFilter.addEventListener("change",()=>{
+            const options=document.getElementsByTagName('option').value;
+            const selectedCategory=document.getElementsByName('category').value;
+            if(options==='grains'){
+                displayProducts(products);
+            }
+            else{
+                const filteredProducts=products.filter(product=> products.category===options);
+                displayProducts(products);
+            }
+        });
+        function addToCart(productName, price) {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            cart.push({ name: productName, price: price });
+            localStorage.setItem("cart", JSON.stringify(cart));
+            alert(productName + " added to cart!");
+          }
+        
+       /* function updateCartDisplay(){
+            cartItemsList.innerHTML='';
+            let total=0;
+// this program codes were written by Outcast DHO '''''' Outcast @2025
+            cart.forEach(item=>{
+                const li=document.createElement('tr');
+                li.textContent=`${item.name} ;x{item.quantity}-Ksh ${item.price*item.quantity}`;
+                cartItemsList.appendChild(li);
+                total+=item.price*item.quantity;
+            });
+            cartTotalElement.textContent=total;
+        }
+
+        productContainer.addEventListener("click",(e)=>{
+            if(e.target.tagName==='button'){
+                const productId=parseInt(e.target.getAttribute('data-id'));
+                addToCart(productId);
+            }
+        });*/
+// this program codes were written by Outcast DHO '''''' Outcast @2025  
+      
+
+        function bgy(){
+            const back=document.getElementById('dark');
+            let title=document.getElementById("dark");
+            back.addEventListener("click",()=>{
+                background=document.body.style.background;
+
+                if(background==='white'){
+                    document.body.style.background="#161616";
+                    title.innerText="Dark";
+                    title.style.background="grey";
+                }
+                else{
+                   document.body.style.background="white";
+                   title.innerText="Light";
+                   title.style.background="white";
+                                    
+                }
+            });
+        }
+        function bag(){
+            document.body.style.background="white";
+        }
+        window.onload=bag();
+
+        const profile=[
+        {
+            image:"Image14.jpg",
+            link:"Href='PROFILE.HTML'"
+        }]
+
+        const log=document.getElementById("log");
+
+        function displayProfile(profilePictures){
+          // this program codes were written by Outcast DHO '''''' Outcast @2025  
+            const pic=document.createElement('div');
+            pic.classList.add('pic');
+
+            pic.innerHTML=`<img src="${profile.image}" alt="${profile.image}">`;
+            
+        }
+        displayProfile(profile);
+        
+        const PASSWORD=document.getElementById("password");
+        const USERNAME=document.getElementById("username");
+
+
+        function showProfile(profilePictures){
+           
+            if (PASSWORD && USERNAME){
+                displayProfile(profile);
+                alert('Profile displayed');
+            }
+            else if(!(PASSWORD && USERNAME)){
+                log.innerHTML='';
+                profile=>{
+                const pic=document.createElement('div');
+                pic.classList.add('pic');
+    
+                pic.innerHTML=`<img src="${profile.image}" alt="${profile.image}">`;
+    
+                displayProfile.appendChild(login);
+            }
+            displayProfile(profile);
+
+            }
+            else{
+                function showButton(){
+                log.innerHTML='';
+                const prof=document.createElement('div');
+                prof.classList.add('pic');
+                prof.innerHTML='<button id="login"><a ${profile.link}>Sign in</a></button>';
+                
+                }
+                showButton(profile);
+        }
+        }
+        
+        /*
+        function showProfile(){
+            if(!(PASSWORD) && !(username)){
+                pic.removeList.';
+            }// this program codes were written by Outcast DHO '''''' Outcast @2025
+        }
+*/
+        window.onload=showProfile();
+// this program codes were written by Outcast DHO '''''' Outcast @2025
+    </script>
+</body>
+</html>
